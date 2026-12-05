@@ -1,0 +1,10 @@
+# Project documents (kept local, not pushed to GitHub)
+*.md
+*.docx
+*.xlsx
+*.pdf
+
+# Reference screenshots in the repo root; site images in frontend/public stay tracked
+/*.jpg
+/*.jpeg
+/*.png

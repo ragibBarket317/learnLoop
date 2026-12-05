@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #f4f6fb;
+  --foreground: #1b2140;
+  --card: #ffffff;
+  --card-foreground: #1b2140;
+  --popover: #ffffff;
+  --popover-foreground: #1b2140;
+  --primary: #2f44c9;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecf8;
+  --secondary-foreground: #1b2140;
+  --muted: #eceef5;
+  --muted-foreground: #5d6485;
+  --accent: #e6e9fa;
+  --accent-foreground: #1b2140;
+  --destructive: #d9473b;
+  --border: #dde1ec;
+  --input: #d3d8e6;
+  --ring: #2f44c9;
+  --highlight: #ffe15a;
+  --highlight-foreground: #1b2140;
+  --success: #1f9d63;
+  --warning: #d98a00;
+  --paper-grid: rgb(47 68 201 / 0.055);
+  --chart-1: #2f44c9;
+  --chart-2: #1f9d63;
+  --chart-3: #e3a008;
+  --heat-0: #e4e7f1;
+  --heat-1: #c5ccf3;
+  --heat-2: #8d9bea;
+  --heat-3: #4f63d8;
+  --heat-4: #2f44c9;
+}
+
+.dark {
+  --background: #10142b;
+  --foreground: #e8eaf6;
+  --card: #171c38;
+  --card-foreground: #e8eaf6;
+  --popover: #1a2040;
+  --popover-foreground: #e8eaf6;
+  --primary: #8b98ff;
+  --primary-foreground: #10142b;
+  --secondary: #222a50;
+  --secondary-foreground: #e8eaf6;
+  --muted: #1f2545;
+  --muted-foreground: #9aa1c7;
+  --accent: #252c55;
+  --accent-foreground: #e8eaf6;
+  --destructive: #f06a5f;
+  --border: #2a3157;
+  --input: #343c68;
+  --ring: #8b98ff;
+  --highlight: #f2d14b;
+  --highlight-foreground: #10142b;
+  --success: #3ccf8e;
+  --warning: #f2b84b;
+  --paper-grid: rgb(139 152 255 / 0.06);
+  --chart-1: #8b98ff;
+  --chart-2: #3ccf8e;
+  --chart-3: #f2d14b;
+  --heat-0: #1f2545;
+  --heat-1: #2c3670;
+  --heat-2: #4351a8;
+  --heat-3: #6575e0;
+  --heat-4: #8b98ff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Noto Sans Bengali Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Noto Sans Bengali Variable", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@utility paper-grid {
+  background-image:
+    linear-gradient(var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility highlighter {
+  background-image: linear-gradient(
+    100deg,
+    transparent 2%,
+    var(--highlight) 4%,
+    var(--highlight) 96%,
+    transparent 98%
+  );
+  background-size: 100% 62%;
+  background-position: 0 78%;
+  background-repeat: no-repeat;
+  padding-inline: 0.15em;
+  color: var(--highlight-foreground);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.dark .highlighter {
+  background-size: 100% 92%;
+  background-position: 0 60%;
+}

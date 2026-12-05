@@ -1,0 +1,78 @@
+import "server-only";
+
+import { unstable_rethrow } from "next/navigation";
+import { NextResponse, type NextRequest } from "next/server";
+import { ZodError } from "zod";
+
+import { getRequestUser } from "../auth/get-request-user";
+import { connectDB } from "../db/connect";
+import type { UserDocument } from "../models/user.model";
+import { AppError } from "./app-error";
+import { assertCronRequest } from "./cron-auth";
+
+type Handler<Ctx> = (request: NextRequest, context: Ctx) => Promise<Response>;
+
+type AuthHandler<Ctx> = (
+  request: NextRequest,
+  context: Ctx & { user: UserDocument },
+) => Promise<Response>;
+
+function toErrorResponse(error: unknown) {
+  if (error instanceof AppError) {
+    return NextResponse.json({ error: error.message }, { status: error.status });
+  }
+
+  if (error instanceof ZodError) {
+    const message = error.issues[0]?.message ?? "Invalid request.";
+    return NextResponse.json({ error: message, issues: error.issues }, { status: 400 });
+  }
+
+  console.error(error);
+  return NextResponse.json({ error: "Something went wrong. Try again." }, { status: 500 });
+}
+
+/** Turns thrown errors into JSON responses with the right status code. */
+function withErrorHandling<Ctx>(handler: Handler<Ctx>) {
+  return async (request: NextRequest, context: Ctx) => {
+    try {
+      return await handler(request, context);
+    } catch (error) {
+      // Let Next.js handle its own internal signals (for example "this route is dynamic").
+      unstable_rethrow(error);
+      return toErrorResponse(error);
+    }
+  };
+}
+
+/** For routes anyone can call, like login and signup. */
+export function publicRoute<Ctx>(handler: Handler<Ctx>) {
+  return withErrorHandling<Ctx>(async (request, context) => {
+    await connectDB();
+    return handler(request, context);
+  });
+}
+
+/** For routes that need a logged-in user. The user is passed in `context.user`. */
+export function authRoute<Ctx>(handler: AuthHandler<Ctx>) {
+  return withErrorHandling<Ctx>(async (request, context) => {
+    const user = await getRequestUser(request);
+    return handler(request, { ...context, user });
+  });
+}
+
+/** For Vercel Cron jobs. Checks the cron secret before touching the database. */
+export function cronRoute<Ctx>(handler: Handler<Ctx>) {
+  return withErrorHandling<Ctx>(async (request, context) => {
+    assertCronRequest(request);
+    await connectDB();
+    return handler(request, context);
+  });
+}
+
+export async function readJson(request: NextRequest): Promise<unknown> {
+  try {
+    return await request.json();
+  } catch {
+    return {};
+  }
+}

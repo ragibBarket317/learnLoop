@@ -1,0 +1,73 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { getErrorMessage } from "@/lib/api-client";
+import { startOfToday, toDateKey } from "@/lib/dates";
+import { useCourse } from "../../hooks/use-course";
+import { getLearningPace, predictFinishDates } from "../../lib/predict-finish";
+import { showCompletionFeedback } from "../../lib/show-completion-feedback";
+import type { CompleteLessonResult, Course } from "../../types";
+import { CourseOverview } from "./course-overview";
+import { ModuleCompleteDialog } from "./module-complete-dialog";
+import { ModuleList } from "./module-list";
+
+type CompletedModule = NonNullable<CompleteLessonResult["completedModule"]>;
+
+type CourseWorkspaceProps = {
+  initialCourse: Course;
+  dailyGoal: number;
+};
+
+export function CourseWorkspace({ initialCourse, dailyGoal }: CourseWorkspaceProps) {
+  const { course, toggleLesson, saveNotes } = useCourse(initialCourse);
+  const [completedModule, setCompletedModule] = useState<CompletedModule | null>(null);
+
+  const today = toDateKey(startOfToday());
+  const pace = getLearningPace(course, today, dailyGoal);
+  const prediction = predictFinishDates(course, pace.lessonsPerDay, today);
+
+  async function handleToggleLesson(lessonId: string) {
+    try {
+      const result = await toggleLesson(lessonId);
+
+      if (!result) {
+        toast("Lesson marked as not done");
+        return;
+      }
+
+      showCompletionFeedback(result);
+      if (result.completedModule) setCompletedModule(result.completedModule);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
+  }
+
+  async function handleSaveNotes(lessonId: string, notes: string) {
+    try {
+      await saveNotes(lessonId, notes);
+      toast.success("Notes saved");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
+  }
+
+  return (
+    <>
+      <CourseOverview course={course} pace={pace} predictedDate={prediction.courseDate} />
+      <ModuleList
+        courseId={course.id}
+        modules={course.modules}
+        predictedDates={prediction.moduleDates}
+        onToggleLesson={handleToggleLesson}
+        onSaveNotes={handleSaveNotes}
+      />
+      <ModuleCompleteDialog
+        completedModule={completedModule}
+        courseTitle={course.title}
+        onClose={() => setCompletedModule(null)}
+      />
+    </>
+  );
+}

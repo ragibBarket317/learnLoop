@@ -1,0 +1,33 @@
+import "server-only";
+
+import { getVisibleStreak } from "@/features/habits/lib/streak";
+import type { User } from "@/features/user/types";
+import { getDateKeyInTimeZone } from "@/lib/dates";
+import type { UserDocument } from "../models/user.model";
+
+export function getUserToday(user: UserDocument) {
+  return getDateKeyInTimeZone(new Date(), user.timezone);
+}
+
+export function toUserDto(user: UserDocument): User {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    timezone: user.timezone,
+    dailyGoal: user.dailyGoal,
+    xp: user.xp,
+    streak: {
+      current: getVisibleStreak(user.streak, getUserToday(user)),
+      longest: user.streak.longest,
+      freezesLeft: user.streak.freezesLeft,
+    },
+    notifications: {
+      dailyReminder: user.notifications.dailyReminder,
+      deadlineAlerts: user.notifications.deadlineAlerts,
+      weeklyReport: user.notifications.weeklyReport,
+      emailEnabled: user.notifications.emailEnabled,
+    },
+    claudeConnected: Boolean(user.mcpTokenHash),
+  };
+}
