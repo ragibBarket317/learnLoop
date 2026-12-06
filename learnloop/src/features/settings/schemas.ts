@@ -16,4 +16,16 @@ export const updateProfileSchema = z.object({
     .optional(),
 });
 
+export const cloudinaryCredentialsSchema = z.object({
+  cloudName: z
+    .string()
+    .trim()
+    .min(1, "Enter your cloud name.")
+    .max(100)
+    .regex(/^[a-z0-9_-]+$/i, "The cloud name has only letters, numbers, - and _."),
+  apiKey: z.string().trim().min(1, "Enter your API key.").max(100),
+  apiSecret: z.string().trim().min(1, "Enter your API secret.").max(200),
+});
+
+export type CloudinaryCredentialsInput = z.infer<typeof cloudinaryCredentialsSchema>;
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

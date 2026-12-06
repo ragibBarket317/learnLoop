@@ -1,6 +1,6 @@
 import { api } from "@/lib/api-client";
 import type { User } from "@/features/user/types";
-import type { UpdateProfileInput } from "./schemas";
+import type { CloudinaryCredentialsInput, UpdateProfileInput } from "./schemas";
 
 export function updateProfile(input: UpdateProfileInput) {
   return api<{ user: User }>("/me", { method: "PATCH", body: input });
@@ -16,6 +16,18 @@ export function createClaudeToken() {
 
 export function disconnectClaude() {
   return api("/me/mcp-token", { method: "DELETE" });
+}
+
+export function saveCloudinary(input: CloudinaryCredentialsInput) {
+  return api("/me/cloudinary", { method: "POST", body: input });
+}
+
+export function testCloudinary() {
+  return api("/me/cloudinary/test", { method: "POST" });
+}
+
+export function removeCloudinary() {
+  return api("/me/cloudinary", { method: "DELETE" });
 }
 
 export function logoutEverywhere() {

@@ -29,5 +29,12 @@ export function toUserDto(user: UserDocument): User {
       emailEnabled: user.notifications.emailEnabled,
     },
     claudeConnected: Boolean(user.mcpTokenHash),
+    cloudinary: {
+      connected: Boolean(
+        user.cloudinary?.cloudName && user.cloudinary.apiKey && user.cloudinary.apiSecretEncrypted,
+      ),
+      cloudName: user.cloudinary?.cloudName ?? undefined,
+      apiKeyHint: user.cloudinary?.apiKey ? `••••${user.cloudinary.apiKey.slice(-4)}` : undefined,
+    },
   };
 }

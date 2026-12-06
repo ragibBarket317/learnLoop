@@ -26,6 +26,12 @@ export interface UserFields {
   };
   // Hash of the personal token Claude uses to connect through MCP.
   mcpTokenHash: string | null;
+  // The user's own Cloudinary account, used to store book PDFs. The secret is encrypted.
+  cloudinary: {
+    cloudName: string | null;
+    apiKey: string | null;
+    apiSecretEncrypted: string | null;
+  };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -56,6 +62,11 @@ const userSchema = new Schema<UserFields>(
       expiresAt: { type: Date, default: null },
     },
     mcpTokenHash: { type: String, default: null, index: { sparse: true } },
+    cloudinary: {
+      cloudName: { type: String, trim: true, default: null },
+      apiKey: { type: String, trim: true, default: null },
+      apiSecretEncrypted: { type: String, default: null },
+    },
   },
   { timestamps: true },
 );

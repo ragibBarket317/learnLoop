@@ -19,4 +19,10 @@ export type User = {
   };
   notifications: NotificationPreferences;
   claudeConnected: boolean;
+  /** The secret never leaves the server: only the cloud name and the end of the key are shown. */
+  cloudinary: {
+    connected: boolean;
+    cloudName?: string;
+    apiKeyHint?: string;
+  };
 };

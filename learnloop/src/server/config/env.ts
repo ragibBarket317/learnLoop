@@ -10,6 +10,8 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("LearnLoop <onboarding@resend.dev>"),
   CRON_SECRET: z.string().optional(),
+  // Encrypts saved third-party keys (Cloudinary). Falls back to a key derived from JWT_REFRESH_SECRET.
+  CREDENTIALS_SECRET: z.string().min(32, "CREDENTIALS_SECRET must be at least 32 characters").optional(),
 });
 
 let cachedEnv: z.infer<typeof envSchema> | null = null;
