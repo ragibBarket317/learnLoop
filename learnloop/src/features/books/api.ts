@@ -14,8 +14,9 @@ export function updateBook(bookId: string, input: UpdateBookInput) {
   return api<{ book: Book }>(`/books/${bookId}`, { method: "PATCH", body: input });
 }
 
-export function deleteBook(bookId: string) {
-  return api(`/books/${bookId}`, { method: "DELETE" });
+/** Deletes the PDFs on Cloudinary too, unless `keepFiles` is set. */
+export function deleteBook(bookId: string, keepFiles = false) {
+  return api(`/books/${bookId}${keepFiles ? "?keepFiles=true" : ""}`, { method: "DELETE" });
 }
 
 export function saveReadingProgress(bookId: string, page: number) {
@@ -53,6 +54,10 @@ export async function uploadPdf(file: File, onProgress: (percent: number) => voi
       let message = `Upload failed (${request.status}).`;
       try {
         message = JSON.parse(request.responseText).error?.message ?? message;
+        if (message.includes("missing permissions")) {
+          message =
+            "your API key isn't allowed to upload. Give it a role with full access in Cloudinary → Settings → API Keys, then save the key again in LearnLoop Settings.";
+        }
       } catch {
         // Not JSON: keep the default message.
       }

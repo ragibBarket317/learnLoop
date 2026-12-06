@@ -21,10 +21,11 @@ export const PATCH = authRoute<Context>(async (request, { params, user }) => {
   return NextResponse.json({ book });
 });
 
-/** Deletes the book and its PDFs on Cloudinary. */
-export const DELETE = authRoute<Context>(async (_request, { params, user }) => {
+/** Deletes the book and its PDFs on Cloudinary. `?keepFiles=true` leaves the PDFs on Cloudinary. */
+export const DELETE = authRoute<Context>(async (request, { params, user }) => {
   const { bookId } = await params;
-  await deleteBook(user, bookId);
+  const keepFiles = request.nextUrl.searchParams.get("keepFiles") === "true";
+  await deleteBook(user, bookId, { keepFiles });
 
   return NextResponse.json({ ok: true });
 });

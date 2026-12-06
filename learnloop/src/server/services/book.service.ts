@@ -77,12 +77,20 @@ export async function updateBook(user: UserDocument, bookId: string, input: Upda
   return toBookDto(book);
 }
 
-export async function deleteBook(user: UserDocument, bookId: string) {
+/**
+ * Deletes the book and its PDFs on Cloudinary. If Cloudinary refuses, nothing is deleted and the
+ * error says why. `keepFiles` deletes the book here only, for when Cloudinary can't be used.
+ */
+export async function deleteBook(user: UserDocument, bookId: string, options: { keepFiles?: boolean } = {}) {
   const book = await findOwned(Book, bookId, user._id, "Book");
-  await deleteUploadedPdfs(
-    user,
-    book.files.map((file) => file.publicId),
-  );
+
+  if (!options.keepFiles) {
+    await deleteUploadedPdfs(
+      user,
+      book.files.map((file) => file.publicId),
+    );
+  }
+
   await book.deleteOne();
 }
 

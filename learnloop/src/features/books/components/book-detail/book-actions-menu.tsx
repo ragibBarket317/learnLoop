@@ -29,6 +29,7 @@ export function BookActionsMenu({ book }: { book: Book }) {
   const router = useRouter();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   async function changeStatus(status: BookStatus, message: string) {
     try {
@@ -40,17 +41,24 @@ export function BookActionsMenu({ book }: { book: Book }) {
     }
   }
 
-  async function handleDelete() {
+  async function handleDelete(keepFiles: boolean) {
     setIsDeleting(true);
+    setDeleteError(null);
     try {
-      await deleteBook(book.id);
-      toast.success("Book deleted");
+      await deleteBook(book.id, keepFiles);
+      toast.success(keepFiles ? "Book deleted. The PDF stays on Cloudinary." : "Book and PDF deleted");
       router.push("/books");
       router.refresh();
     } catch (error) {
-      toast.error(getErrorMessage(error));
+      // Nothing was deleted. Show why, and offer to delete the book here only.
+      setDeleteError(getErrorMessage(error));
       setIsDeleting(false);
     }
+  }
+
+  function handleDialogChange(open: boolean) {
+    setConfirmDelete(open);
+    if (!open) setDeleteError(null);
   }
 
   return (
@@ -88,7 +96,7 @@ export function BookActionsMenu({ book }: { book: Book }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+      <Dialog open={confirmDelete} onOpenChange={handleDialogChange}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Delete {book.title}?</DialogTitle>
@@ -97,12 +105,22 @@ export function BookActionsMenu({ book }: { book: Book }) {
               undone.
             </DialogDescription>
           </DialogHeader>
+          {deleteError && (
+            <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              Nothing was deleted. {deleteError}
+            </p>
+          )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmDelete(false)}>
+            <Button variant="outline" onClick={() => handleDialogChange(false)}>
               Cancel
             </Button>
-            <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
-              {isDeleting ? "Deleting" : "Delete book"}
+            {deleteError && (
+              <Button variant="outline" onClick={() => handleDelete(true)} disabled={isDeleting}>
+                Delete here only
+              </Button>
+            )}
+            <Button variant="destructive" onClick={() => handleDelete(false)} disabled={isDeleting}>
+              {isDeleting ? "Deleting" : deleteError ? "Try again" : "Delete book"}
             </Button>
           </DialogFooter>
         </DialogContent>

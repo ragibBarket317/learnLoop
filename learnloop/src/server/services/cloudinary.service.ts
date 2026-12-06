@@ -43,7 +43,12 @@ function sign(params: Record<string, string | number>, apiSecret: string) {
 
 async function readCloudinaryError(response: Response) {
   const data = await response.json().catch(() => null);
-  return (data?.error?.message as string | undefined) ?? `Cloudinary answered ${response.status}.`;
+  const message = (data?.error?.message as string | undefined) ?? `Cloudinary answered ${response.status}.`;
+
+  if (message.includes("missing permissions")) {
+    return "Your Cloudinary API key isn't allowed to do this. Give it a role with full access in Cloudinary → Settings → API Keys, then save the key here again.";
+  }
+  return message;
 }
 
 async function ping(credentials: Credentials) {
@@ -140,18 +145,42 @@ export async function getUploadedPdf(user: UserDocument, publicId: string): Prom
   };
 }
 
-/** Best effort: a book is deleted here even if Cloudinary can't be reached. */
+/** The Admin API deletes at most this many files per request. */
+const DELETE_BATCH_SIZE = 100;
+
+/**
+ * Deletes PDFs from Cloudinary, with the page images made from them, and clears them from
+ * Cloudinary's CDN cache. Throws when Cloudinary refuses, so a book is never deleted here while
+ * its files stay behind there. Files that are already gone count as deleted.
+ */
 export async function deleteUploadedPdfs(user: UserDocument, publicIds: string[]) {
   if (publicIds.length === 0) return;
 
-  try {
-    const credentials = getCredentials(user);
-    const query = publicIds.map((id) => `public_ids[]=${encodeURIComponent(id)}`).join("&");
-    await fetch(`${API_BASE}/${credentials.cloudName}/resources/image/upload?${query}`, {
-      method: "DELETE",
-      headers: { Authorization: authHeader(credentials) },
-    });
-  } catch (error) {
-    console.error("[cloudinary] delete failed", error);
+  const credentials = getCredentials(user);
+
+  for (let index = 0; index < publicIds.length; index += DELETE_BATCH_SIZE) {
+    const batch = publicIds.slice(index, index + DELETE_BATCH_SIZE);
+    const query = [...batch.map((id) => `public_ids[]=${encodeURIComponent(id)}`), "invalidate=true"].join("&");
+
+    let response: Response;
+    try {
+      response = await fetch(`${API_BASE}/${credentials.cloudName}/resources/image/upload?${query}`, {
+        method: "DELETE",
+        headers: { Authorization: authHeader(credentials) },
+        cache: "no-store",
+      });
+    } catch {
+      throw badRequest("Couldn't reach Cloudinary to delete the PDF. Check your connection and try again.");
+    }
+
+    if (!response.ok) {
+      throw badRequest(`Cloudinary didn't delete the PDF. ${await readCloudinaryError(response)}`);
+    }
+
+    const data = (await response.json().catch(() => ({}))) as { deleted?: Record<string, string> };
+    const notDeleted = batch.filter((id) => !["deleted", "not_found"].includes(data.deleted?.[id] ?? ""));
+    if (notDeleted.length > 0) {
+      throw badRequest(`Cloudinary didn't delete ${notDeleted.length} of the PDF files. Try again.`);
+    }
   }
 }
