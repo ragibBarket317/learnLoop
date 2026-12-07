@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ZodError } from "zod";
 
 import { getRequestUser } from "../auth/get-request-user";
+import { clearAllUserDataCache, clearUserDataCache } from "../cache/user-data-cache";
 import { connectDB } from "../db/connect";
 import type { UserDocument } from "../models/user.model";
 import { AppError } from "./app-error";
@@ -56,7 +57,11 @@ export function publicRoute<Ctx>(handler: Handler<Ctx>) {
 export function authRoute<Ctx>(handler: AuthHandler<Ctx>) {
   return withErrorHandling<Ctx>(async (request, context) => {
     const user = await getRequestUser(request);
-    return handler(request, { ...context, user });
+    const response = await handler(request, { ...context, user });
+
+    // Anything but a read may have changed the user's data, so pages must not show the cached copy.
+    if (request.method !== "GET") clearUserDataCache(user.id);
+    return response;
   });
 }
 
@@ -65,7 +70,11 @@ export function cronRoute<Ctx>(handler: Handler<Ctx>) {
   return withErrorHandling<Ctx>(async (request, context) => {
     assertCronRequest(request);
     await connectDB();
-    return handler(request, context);
+    const response = await handler(request, context);
+
+    // Cron jobs update many users (notifications, streak freezes), so every cached copy is cleared.
+    clearAllUserDataCache();
+    return response;
   });
 }
 

@@ -1,14 +1,14 @@
 import "server-only";
 
-import { requireSessionUser } from "@/server/auth/session";
-import * as habitService from "@/server/services/habit.service";
+import { cachedActivity } from "@/server/cache/cached-reads";
+import { getSessionCacheKey } from "@/server/cache/session-cache-key";
 
 export async function getActivity(days: number) {
-  const user = await requireSessionUser();
-  return habitService.getActivity(user, days);
+  const { userId, today } = await getSessionCacheKey();
+  return cachedActivity(userId, today, days);
 }
 
 export async function getTodayActivity() {
-  const user = await requireSessionUser();
-  return habitService.getTodayActivity(user);
+  const [today] = await getActivity(1);
+  return today;
 }

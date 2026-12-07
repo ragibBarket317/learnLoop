@@ -1,6 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { NextResponse } from "next/server";
 
+import { clearUserDataCache } from "@/server/cache/user-data-cache";
 import { connectDB } from "@/server/db/connect";
 import { createMcpServer } from "@/server/mcp/create-mcp-server";
 import { findUserByMcpToken } from "@/server/services/mcp-token.service";
@@ -36,7 +37,11 @@ export async function POST(request: Request) {
   });
 
   await server.connect(transport);
-  return transport.handleRequest(request);
+  const response = await transport.handleRequest(request);
+
+  // Claude's tools can change courses, plans and progress, so the web app must read fresh data.
+  clearUserDataCache(user.id);
+  return response;
 }
 
 export function GET() {

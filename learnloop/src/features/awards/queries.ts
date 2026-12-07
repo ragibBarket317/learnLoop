@@ -1,19 +1,19 @@
 import "server-only";
 
-import { requireSessionUser } from "@/server/auth/session";
-import { getNextBadge as findNextBadge, listAwards, listBadges } from "@/server/services/award.service";
+import { cachedAwards, cachedBadges, cachedNextBadge } from "@/server/cache/cached-reads";
+import { getSessionCacheKey } from "@/server/cache/session-cache-key";
 
 export async function getNextBadge() {
-  const user = await requireSessionUser();
-  return findNextBadge(user);
+  const { userId, today } = await getSessionCacheKey();
+  return cachedNextBadge(userId, today);
 }
 
 export async function getBadges() {
-  const user = await requireSessionUser();
-  return listBadges(user);
+  const { userId, today } = await getSessionCacheKey();
+  return cachedBadges(userId, today);
 }
 
 export async function getAwards() {
-  const user = await requireSessionUser();
-  return listAwards(user);
+  const { userId, today } = await getSessionCacheKey();
+  return cachedAwards(userId, today);
 }
