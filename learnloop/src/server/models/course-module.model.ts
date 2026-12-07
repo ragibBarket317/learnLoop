@@ -29,6 +29,8 @@ const courseModuleSchema = new Schema<CourseModuleFields>(
 
 courseModuleSchema.index({ courseId: 1, order: 1 });
 
+courseModuleSchema.index({ userId: 1 });
+
 export type CourseModuleDocument = HydratedDocument<CourseModuleFields>;
 
 export const CourseModule =

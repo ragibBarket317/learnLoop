@@ -32,6 +32,8 @@ const courseSchema = new Schema<CourseFields>(
   { timestamps: true },
 );
 
+courseSchema.index({ userId: 1, status: 1, createdAt: 1 });
+
 export type CourseDocument = HydratedDocument<CourseFields>;
 
 export const Course =

@@ -14,10 +14,14 @@ import { findOwned } from "./ownership";
 export async function listCourses(user: UserDocument, status?: CourseDocument["status"]) {
   const courseFilter = status ? { userId: user._id, status } : { userId: user._id };
 
-  const [courses, modules, lessons] = await Promise.all([
-    Course.find(courseFilter).sort({ createdAt: 1 }),
-    CourseModule.find({ userId: user._id }).sort({ order: 1 }),
-    Lesson.find({ userId: user._id }).sort({ order: 1 }),
+  const courses = await Course.find(courseFilter).sort({ createdAt: 1 });
+  if (courses.length === 0) return [];
+
+  // Load modules and lessons only for the listed courses, not every course the user ever added.
+  const courseIds = courses.map((course) => course._id);
+  const [modules, lessons] = await Promise.all([
+    CourseModule.find({ courseId: { $in: courseIds } }).sort({ order: 1 }),
+    Lesson.find({ courseId: { $in: courseIds } }).sort({ order: 1 }),
   ]);
 
   return courses.map((course) => toCourseDto(course, modules, lessons));

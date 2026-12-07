@@ -34,6 +34,8 @@ const planSchema = new Schema<PlanFields>(
   { timestamps: true },
 );
 
+planSchema.index({ userId: 1, updatedAt: -1 });
+
 export type PlanDocument = HydratedDocument<PlanFields>;
 
 export const Plan = (models.Plan as Model<PlanFields>) || model<PlanFields>("Plan", planSchema);

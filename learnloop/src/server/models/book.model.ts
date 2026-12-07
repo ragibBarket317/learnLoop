@@ -54,6 +54,8 @@ const bookSchema = new Schema<BookFields>(
   { timestamps: true },
 );
 
+bookSchema.index({ userId: 1, lastReadAt: -1 });
+
 export type BookDocument = HydratedDocument<BookFields>;
 
 export const Book = (models.Book as Model<BookFields>) || model<BookFields>("Book", bookSchema);
