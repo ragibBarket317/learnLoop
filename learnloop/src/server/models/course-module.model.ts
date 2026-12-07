@@ -8,6 +8,8 @@ export interface CourseModuleFields {
   order: number;
   targetDate: string | null;
   completedAt: Date | null;
+  // True when the module was finished by its deadline and earned the on-time bonus XP.
+  finishedOnTime: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -20,6 +22,7 @@ const courseModuleSchema = new Schema<CourseModuleFields>(
     order: { type: Number, required: true },
     targetDate: { type: String, default: null },
     completedAt: { type: Date, default: null },
+    finishedOnTime: { type: Boolean, required: true, default: false },
   },
   { timestamps: true },
 );

@@ -33,7 +33,7 @@ export function UserMenu({ name, email }: UserMenuProps) {
     <DropdownMenu>
       <DropdownMenuTrigger
         className="ml-1 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
-        aria-label="Open account menu"
+        aria-label="Account menu"
       >
         <Avatar name={name} />
       </DropdownMenuTrigger>

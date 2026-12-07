@@ -9,34 +9,34 @@ type FinishStatsProps = {
 };
 
 function describePace(pace: LearningPace) {
-  const perDay = `${formatPace(pace.lessonsPerDay)} lessons/day`;
-  if (pace.source === "recent") return `Your pace: ${perDay}`;
-  return `Your daily goal: ${perDay}`;
+  const perDay = `দিনে ${formatPace(pace.lessonsPerDay)}টা লেসন`;
+  if (pace.source === "recent") return `তোমার স্পিড: ${perDay}`;
+  return `তোমার টার্গেট: ${perDay}`;
 }
 
 function describeTarget(predictedDate: string | null, targetEndDate: string) {
   if (!predictedDate) return undefined;
 
   const daysLate = daysBetween(targetEndDate, predictedDate);
-  if (daysLate <= 0) return "On track at your pace";
-  return `${daysLate} days behind at your pace`;
+  if (daysLate <= 0) return "এই স্পিডে একদম সময়মতো 👌";
+  return `এই স্পিডে ${daysLate} দিন পিছিয়ে 🐢`;
 }
 
 export function FinishStats({ predictedDate, targetEndDate, pace }: FinishStatsProps) {
   return (
     <>
       <OverviewStat
-        label="Expected finish"
-        value={predictedDate ? formatDate(predictedDate) : "Finished"}
+        label="শেষ হবে আন্দাজে"
+        value={predictedDate ? formatDate(predictedDate) : "শেষ!"}
         hint={predictedDate ? describePace(pace) : undefined}
       />
       <OverviewStat
-        label="Target end"
-        value={targetEndDate ? formatDate(targetEndDate) : "Not set"}
+        label="টার্গেট তারিখ"
+        value={targetEndDate ? formatDate(targetEndDate) : "দেওয়া হয়নি"}
         hint={
           targetEndDate
             ? describeTarget(predictedDate, targetEndDate)
-            : "Expected date moves with your pace"
+            : "তুমি যত জোরে, তারিখ তত কাছে"
         }
       />
     </>

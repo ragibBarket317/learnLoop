@@ -1,25 +1,9 @@
-import {
-  BookOpenIcon,
-  FlameIcon,
-  GraduationCapIcon,
-  LayersIcon,
-  LockIcon,
-  SparklesIcon,
-  ZapIcon,
-} from "lucide-react";
+import { LockIcon } from "lucide-react";
 
 import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import type { Badge, BadgeIcon } from "../types";
-
-const icons: Record<BadgeIcon, typeof SparklesIcon> = {
-  sparkles: SparklesIcon,
-  flame: FlameIcon,
-  zap: ZapIcon,
-  layers: LayersIcon,
-  graduation: GraduationCapIcon,
-  book: BookOpenIcon,
-};
+import type { Badge } from "../types";
+import { BadgeIcon } from "./badge-icon";
 
 type BadgeTileProps = {
   badge: Badge;
@@ -27,7 +11,6 @@ type BadgeTileProps = {
 
 export function BadgeTile({ badge }: BadgeTileProps) {
   const isEarned = Boolean(badge.earnedAt);
-  const Icon = isEarned ? icons[badge.icon] : LockIcon;
 
   return (
     <li
@@ -42,14 +25,14 @@ export function BadgeTile({ badge }: BadgeTileProps) {
           isEarned ? "bg-highlight text-highlight-foreground" : "bg-muted text-muted-foreground",
         )}
       >
-        <Icon className="size-6" />
+        {isEarned ? <BadgeIcon icon={badge.icon} className="size-6" /> : <LockIcon className="size-6" />}
       </span>
       <div className="flex flex-col gap-0.5">
         <p className={cn("font-semibold", !isEarned && "text-muted-foreground")}>{badge.title}</p>
         <p className="text-sm text-muted-foreground">{badge.description}</p>
       </div>
       <p className="mt-auto text-xs text-muted-foreground">
-        {badge.earnedAt ? `Earned ${formatDate(badge.earnedAt)}` : "Not earned yet"}
+        {badge.earnedAt ? `পেয়েছ ${formatDate(badge.earnedAt)}` : "এখনো তালা মারা 🔒"}
       </p>
     </li>
   );

@@ -39,11 +39,11 @@ export function ForgotPasswordForm() {
       <div className="flex flex-col items-start gap-4">
         <MailCheckIcon className="size-10 text-primary" />
         <AuthFormHeader
-          title="Check your email"
-          description={`If an account uses ${sentTo}, a reset link is on its way. It works for 30 minutes.`}
+          title="ইনবক্সে উঁকি দাও 📬"
+          description={`${sentTo} দিয়ে অ্যাকাউন্ট থাকলে একটা রিসেট লিংক রওনা দিয়েছে। ৩০ মিনিট কাজ করবে, তাই দেরি কোরো না।`}
         />
         <Button variant="outline" asChild>
-          <Link href="/login">Back to log in</Link>
+          <Link href="/login">Back to login</Link>
         </Button>
       </div>
     );
@@ -52,8 +52,8 @@ export function ForgotPasswordForm() {
   return (
     <>
       <AuthFormHeader
-        title="Reset your password"
-        description="Enter your email and we'll send you a link to set a new password."
+        title="পাসওয়ার্ড ভুলে গেছ? হয়ই 😅"
+        description="ইমেইলটা দাও, নতুন পাসওয়ার্ড বানানোর লিংক পাঠিয়ে দিচ্ছি।"
       />
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <FormError message={error} />
@@ -65,7 +65,7 @@ export function ForgotPasswordForm() {
           {isSubmitting ? "Sending" : "Send reset link"}
         </Button>
         <Link href="/login" className="text-center text-sm text-primary hover:underline">
-          Back to log in
+          Back to login
         </Link>
       </form>
     </>

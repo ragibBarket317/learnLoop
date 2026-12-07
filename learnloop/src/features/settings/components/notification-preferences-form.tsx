@@ -25,33 +25,33 @@ export function NotificationPreferencesForm({ preferences }: NotificationPrefere
       <PreferenceSwitch
         id="pref-daily"
         label="Daily reminder"
-        description="At 9 PM if you haven't finished a lesson that day."
+        description="রাত ৮টায়, যদি সেদিন লেসন না হয়ে থাকে। কোনো দিন মিস হলে বাংলায় ফিরে আসার মেসেজ।"
         checked={values.dailyReminder}
         onCheckedChange={(checked) => updateValue("dailyReminder", checked)}
       />
       <PreferenceSwitch
         id="pref-deadline"
         label="Deadline alerts"
-        description="When a module is due in 2 days or its deadline has passed."
+        description="মডিউলের ডেডলাইন ২ দিনের মধ্যে হলে, বা পার হয়ে গেলে।"
         checked={values.deadlineAlerts}
         onCheckedChange={(checked) => updateValue("deadlineAlerts", checked)}
       />
       <PreferenceSwitch
         id="pref-weekly"
         label="Weekly report"
-        description="A summary of your week, every Friday morning."
+        description="প্রতি শুক্রবার সকালে সপ্তাহের হিসাব।"
         checked={values.weeklyReport}
         onCheckedChange={(checked) => updateValue("weeklyReport", checked)}
       />
       <PreferenceSwitch
         id="pref-email"
         label="Send by email"
-        description="Off means you'll only see notifications inside the app."
+        description="বন্ধ রাখলে নোটিফিকেশন শুধু অ্যাপের ভেতরে দেখবে।"
         checked={values.emailEnabled}
         onCheckedChange={(checked) => updateValue("emailEnabled", checked)}
       />
       <Button
-        onClick={() => save(() => updateProfile({ notifications: values }), "Notification settings saved")}
+        onClick={() => save(() => updateProfile({ notifications: values }), "নোটিফিকেশন সেটিংস সেভ হলো 🔔")}
         className="mt-3 self-end"
         disabled={isSaving}
       >

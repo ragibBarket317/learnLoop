@@ -27,7 +27,7 @@ export function CloudinaryForm({ connected, cloudName, apiKeyHint }: CloudinaryF
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const done = await save(() => saveCloudinary(values), "Cloudinary connected");
+    const done = await save(() => saveCloudinary(values), "Cloudinary জোড়া লাগল ☁️");
     if (done) {
       setValues((current) => ({ ...current, apiKey: "", apiSecret: "" }));
       setEditing(false);
@@ -38,10 +38,10 @@ export function CloudinaryForm({ connected, cloudName, apiKeyHint }: CloudinaryF
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          Find these on the Cloudinary dashboard under API Keys. Reading works on a free account as it is.
-          To also open the original PDF files, turn on{" "}
-          <span className="font-medium text-foreground">Allow delivery of PDF and ZIP files</span> in
-          Cloudinary&apos;s Settings → Security.
+          এগুলো পাবে Cloudinary ড্যাশবোর্ডের API Keys-এ। ফ্রি অ্যাকাউন্টেই পড়া চলবে।
+          আসল PDF ফাইলও খুলতে চাইলে Cloudinary-র Settings → Security-তে{" "}
+          <span className="font-medium text-foreground">Allow delivery of PDF and ZIP files</span>
+          চালু করে দাও।
         </p>
         <Badge variant={connected ? "success" : "secondary"}>{connected ? "Connected" : "Not connected"}</Badge>
       </div>
@@ -102,7 +102,7 @@ export function CloudinaryForm({ connected, cloudName, apiKeyHint }: CloudinaryF
         <div className="flex flex-wrap justify-end gap-2">
           <Button
             variant="outline"
-            onClick={() => save(() => removeCloudinary(), "Cloudinary disconnected")}
+            onClick={() => save(() => removeCloudinary(), "Cloudinary-র সাথে সংযোগ বিচ্ছিন্ন")}
             disabled={isSaving}
           >
             Disconnect
@@ -110,7 +110,7 @@ export function CloudinaryForm({ connected, cloudName, apiKeyHint }: CloudinaryF
           <Button variant="outline" onClick={() => setEditing(true)} disabled={isSaving}>
             Change keys
           </Button>
-          <Button onClick={() => save(() => testCloudinary(), "Cloudinary is working")} disabled={isSaving}>
+          <Button onClick={() => save(() => testCloudinary(), "Cloudinary একদম ফিট! ✅")} disabled={isSaving}>
             Test connection
           </Button>
         </div>

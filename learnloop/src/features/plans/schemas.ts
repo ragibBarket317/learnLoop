@@ -10,26 +10,26 @@ export const PLAN_LIMITS = {
   tasksPerMilestone: 200,
 } as const;
 
-const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use a date like 2026-12-31.");
+const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "তারিখটা 2026-12-31 এর মতো করে দাও।");
 const optionalDate = dateKey.optional().or(z.literal(""));
 
 const title = z
   .string()
   .trim()
-  .min(1, "Enter a title.")
-  .max(PLAN_LIMITS.titleLength, `Keep titles under ${PLAN_LIMITS.titleLength} characters.`);
+  .min(1, "একটা নাম তো দাও!")
+  .max(PLAN_LIMITS.titleLength, `নাম ${PLAN_LIMITS.titleLength} অক্ষরের মধ্যে রাখো, উপন্যাস না 😅`);
 
 const gate = z.string().trim().max(PLAN_LIMITS.gateLength).optional().or(z.literal(""));
 const goal = z.string().trim().max(PLAN_LIMITS.goalLength);
 const context = z
   .string()
   .trim()
-  .max(PLAN_LIMITS.contextLength, "Keep the context under 20,000 characters.");
+  .max(PLAN_LIMITS.contextLength, "প্রেক্ষাপট ২০,০০০ অক্ষরের মধ্যে রাখো।");
 const weeklyHours = z.number().min(0).max(168).nullable();
 
 const taskList = z
   .array(title)
-  .max(PLAN_LIMITS.tasksPerMilestone, `A milestone can have up to ${PLAN_LIMITS.tasksPerMilestone} tasks.`);
+  .max(PLAN_LIMITS.tasksPerMilestone, `একটা মাইলস্টোনে সর্বোচ্চ ${PLAN_LIMITS.tasksPerMilestone}টা কাজ।`);
 
 export const milestoneInputSchema = z.object({
   title,
@@ -47,8 +47,8 @@ export const createPlanSchema = z.object({
   weeklyHours: weeklyHours.optional(),
   milestones: z
     .array(milestoneInputSchema)
-    .min(1, "Add at least one milestone.")
-    .max(PLAN_LIMITS.milestonesPerPlan, `A plan can have up to ${PLAN_LIMITS.milestonesPerPlan} milestones.`),
+    .min(1, "অন্তত একটা মাইলস্টোন তো লাগবে!")
+    .max(PLAN_LIMITS.milestonesPerPlan, `একটা প্ল্যানে সর্বোচ্চ ${PLAN_LIMITS.milestonesPerPlan}টা মাইলস্টোন।`),
 });
 
 export const updatePlanSchema = z.object({
@@ -68,7 +68,7 @@ export const updateMilestoneSchema = z.object({
 });
 
 export const createTasksSchema = z.object({
-  tasks: taskList.min(1, "Add at least one task."),
+  tasks: taskList.min(1, "অন্তত একটা কাজ যোগ করো।"),
 });
 
 export const updateTaskSchema = z.object({
@@ -81,8 +81,8 @@ export const createLogSchema = z.object({
   text: z
     .string()
     .trim()
-    .min(1, "Write something first.")
-    .max(PLAN_LIMITS.logLength, "Keep an entry under 5,000 characters."),
+    .min(1, "আগে কিছু একটা লেখো।")
+    .max(PLAN_LIMITS.logLength, "একটা লেখা ৫,০০০ অক্ষরের মধ্যে রাখো।"),
 });
 
 export type MilestoneInput = z.infer<typeof milestoneInputSchema>;

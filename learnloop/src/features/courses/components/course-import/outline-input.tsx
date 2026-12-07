@@ -1,14 +1,14 @@
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-const PLACEHOLDER = `# Module 1: Getting started
-- What is a database
-- What is a DBMS
-- ACID properties
+const PLACEHOLDER = `# মডিউল ১: শুরুর কথা
+- ডাটাবেস কী জিনিস
+- DBMS কী জিনিস
+- ACID প্রপার্টি
 
-# Module 2: Tables
-- Data types
-- Create, update and delete rows`;
+# মডিউল ২: টেবিল
+- ডাটা টাইপ
+- রো বানানো, বদলানো আর মোছা`;
 
 type OutlineInputProps = {
   value: string;
@@ -20,10 +20,10 @@ export function OutlineInput({ value, onChange }: OutlineInputProps) {
     <div className="flex flex-col gap-2 rounded-xl border bg-card p-5">
       <Label htmlFor="course-outline">Course outline</Label>
       <p className="text-sm text-muted-foreground">
-        Paste the whole outline from the course page, all modules at once. Lines starting with{" "}
-        <code>#</code>, <code>Module 1</code>, <code>Section 1</code> or <code>মডিউল ১</code>{" "}
-        become modules. Numbered outlines (<code>1.</code> / <code>1.1</code>), indented or
-        bulleted lessons and blank lines between modules work too. Check the preview.
+        কোর্স পেজ থেকে পুরো আউটলাইনটা একবারে পেস্ট করে দাও। যে লাইন{" "}
+        <code>#</code>, <code>Module 1</code>, <code>Section 1</code> বা <code>মডিউল ১</code>{" "}
+        দিয়ে শুরু, সেটা মডিউল হবে। নম্বর দেওয়া আউটলাইন (<code>1.</code> / <code>1.1</code>), ইন্ডেন্ট বা
+        বুলেট দেওয়া লেসন, মাঝে ফাঁকা লাইন সবই চলবে। পাশের প্রিভিউতে মিলিয়ে নাও।
       </p>
       <Textarea
         id="course-outline"

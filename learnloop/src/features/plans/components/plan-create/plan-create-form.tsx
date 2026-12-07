@@ -52,7 +52,7 @@ export function PlanCreateForm() {
     });
 
     if (!checked.success) {
-      toast.error("This plan can't be saved yet", {
+      toast.error("প্ল্যানটা এখনো সেভ করা যাচ্ছে না 🤔", {
         description: checked.error.issues[0]?.message,
       });
       return;
@@ -62,7 +62,7 @@ export function PlanCreateForm() {
 
     try {
       const { plan } = await createPlan(checked.data);
-      toast.success("Plan saved", { description: `${plan.milestones.length} milestones ready to track.` });
+      toast.success("প্ল্যান সেভ হলো! 🗺️", { description: `${plan.milestones.length}টা মাইলস্টোন ট্র্যাক করার জন্য রেডি।` });
       router.push(`/plans/${plan.id}`);
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -77,12 +77,12 @@ export function PlanCreateForm() {
           <legend className="sr-only">Plan details</legend>
 
           <div className="flex flex-col gap-2 sm:col-span-3">
-            <Label htmlFor="plan-title">Plan name</Label>
+            <Label htmlFor="plan-title">Plan title</Label>
             <Input
               id="plan-title"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="Applied AI Engineering roadmap"
+              placeholder="AI ইঞ্জিনিয়ার হওয়ার রোডম্যাপ"
               required
             />
           </div>
@@ -93,7 +93,7 @@ export function PlanCreateForm() {
               id="plan-goal"
               value={goal}
               onChange={(event) => setGoal(event.target.value)}
-              placeholder="Get a Full-stack AI Engineer role by July 2027"
+              placeholder="জুলাই ২০২৭-এর মধ্যে Full-stack AI Engineer-এর চাকরি"
             />
           </div>
 
@@ -108,7 +108,7 @@ export function PlanCreateForm() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="plan-hours">Hours a week</Label>
+            <Label htmlFor="plan-hours">Hours per week</Label>
             <Input
               id="plan-hours"
               type="number"
@@ -126,7 +126,7 @@ export function PlanCreateForm() {
               id="plan-context"
               value={context}
               onChange={(event) => setContext(event.target.value)}
-              placeholder="Your situation and why this plan: current job, skills, constraints. A new chat with Claude reads this first."
+              placeholder="তোমার অবস্থা আর কেন এই প্ল্যান: এখনকার চাকরি, স্কিল, সীমাবদ্ধতা। Claude-এর নতুন চ্যাট আগে এটাই পড়বে।"
               className="min-h-28"
             />
           </div>
@@ -135,9 +135,9 @@ export function PlanCreateForm() {
         <div className="flex flex-col gap-2 rounded-xl border bg-card p-5">
           <Label htmlFor="plan-outline">Milestones and tasks</Label>
           <p className="text-sm text-muted-foreground">
-            Start a milestone with <code># Title</code> (add <code>(by 2027-01-15)</code> for a due
-            date), put each task on its own line, and write what must be true to move on as{" "}
-            <code>Gate: ...</code>
+            মাইলস্টোন শুরু করো <code># নাম</code> দিয়ে (ডেডলাইন দিতে <code>(by 2027-01-15)</code>
+            যোগ করো), প্রতিটা কাজ আলাদা লাইনে লেখো, আর সামনে এগোনোর শর্ত লেখো{" "}
+            <code>Gate: ...</code> দিয়ে।
           </p>
           <Textarea
             id="plan-outline"

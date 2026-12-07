@@ -60,7 +60,7 @@ export function OutlineEditor({ courseId, modules }: OutlineEditorProps) {
             </span>
             <EditableTitle
               value={courseModule.title}
-              label={`Module ${index + 1} title`}
+              label={`মডিউল ${index + 1}-এর নাম`}
               className="font-semibold"
               onSave={(title) => run(() => renameModule(courseModule.id, title))}
             />
@@ -83,7 +83,7 @@ export function OutlineEditor({ courseId, modules }: OutlineEditorProps) {
                 </span>
                 <EditableTitle
                   value={lesson.title}
-                  label={`Lesson ${lessonIndex + 1} title`}
+                  label={`লেসন ${lessonIndex + 1}-এর নাম`}
                   className="h-8"
                   onSave={(title) => run(() => renameLesson(lesson.id, title))}
                 />
@@ -93,7 +93,7 @@ export function OutlineEditor({ courseId, modules }: OutlineEditorProps) {
                   className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
                   aria-label={`Delete lesson ${lesson.title}`}
                   onClick={() =>
-                    run(() => deleteLesson(lesson.id), "Lesson deleted").catch(() => undefined)
+                    run(() => deleteLesson(lesson.id), "লেসন মুছে গেছে 🗑️").catch(() => undefined)
                   }
                 >
                   <Trash2Icon />
@@ -111,7 +111,7 @@ export function OutlineEditor({ courseId, modules }: OutlineEditorProps) {
         onAdd={(parsed) =>
           run(
             () => addModules(courseId, parsed),
-            parsed.length === 1 ? "Module added" : `${parsed.length} modules added`,
+            parsed.length === 1 ? "মডিউল যোগ হলো ✨" : `${parsed.length}টা মডিউল যোগ হলো ✨`,
           )
         }
       />
@@ -119,7 +119,7 @@ export function OutlineEditor({ courseId, modules }: OutlineEditorProps) {
       <DeleteModuleDialog
         courseModule={moduleToDelete}
         onClose={() => setModuleToDelete(null)}
-        onConfirm={(courseModule) => run(() => deleteModule(courseModule.id), "Module deleted")}
+        onConfirm={(courseModule) => run(() => deleteModule(courseModule.id), "মডিউল মুছে গেছে 🗑️")}
       />
     </div>
   );
@@ -164,8 +164,8 @@ function AddLessonInput({ onAdd }: { onAdd: (titles: string[]) => Promise<void> 
       <Input
         value={draft}
         disabled={isSaving}
-        placeholder="Add a lesson, or paste several lines"
-        aria-label="New lesson title"
+        placeholder="লেসন যোগ করো, বা কয়েক লাইন একসাথে পেস্ট করো"
+        aria-label="নতুন লেসনের নাম"
         className="h-8"
         onChange={(event) => setDraft(event.target.value)}
         onPaste={(event) => {
@@ -220,10 +220,10 @@ function AddModulesForm({ onAdd }: { onAdd: (parsed: ReturnType<typeof parseOutl
 
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-dashed p-3 sm:p-4">
-      <p className="text-sm font-semibold">Add modules</p>
+      <p className="text-sm font-semibold">মডিউল যোগ করো</p>
       <p className="text-sm text-muted-foreground">
-        Type a module title, or paste several modules with their lessons in the same format as
-        when you added the course.
+        মডিউলের নাম লেখো, অথবা কোর্স যোগ করার সময় যেভাবে দিয়েছিলে সেভাবে লেসনসহ কয়েকটা
+        মডিউল একসাথে পেস্ট করো।
       </p>
       <Textarea
         value={draft}
@@ -234,7 +234,7 @@ function AddModulesForm({ onAdd }: { onAdd: (parsed: ReturnType<typeof parseOutl
       />
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">
-          {parsed.length > 0 && `${parsed.length} modules, ${lessonCount} lessons`}
+          {parsed.length > 0 && `${parsed.length}টা মডিউল, ${lessonCount}টা লেসন`}
         </p>
         <Button size="sm" onClick={submit} disabled={isSaving || parsed.length === 0}>
           <PlusIcon />
@@ -272,10 +272,10 @@ function DeleteModuleDialog({ courseModule, onClose, onConfirm }: DeleteModuleDi
     <Dialog open={courseModule !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete {courseModule?.title}?</DialogTitle>
+          <DialogTitle>{courseModule?.title} মুছে ফেলবে? 😱</DialogTitle>
           <DialogDescription>
-            This module and its {courseModule?.lessons.length ?? 0} lessons, with their notes, will
-            be deleted. This can&apos;t be undone.
+            এই মডিউল আর এর {courseModule?.lessons.length ?? 0}টা লেসন, নোটসহ মুছে যাবে।
+            একবার মুছলে আর ফেরত আসবে না।
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -283,7 +283,7 @@ function DeleteModuleDialog({ courseModule, onClose, onConfirm }: DeleteModuleDi
             Cancel
           </Button>
           <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
-            {isDeleting ? "Deleting" : "Delete module"}
+            {isDeleting ? "Deleting" : "Yes, delete"}
           </Button>
         </DialogFooter>
       </DialogContent>

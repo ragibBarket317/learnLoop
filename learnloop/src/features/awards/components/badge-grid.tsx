@@ -12,10 +12,10 @@ export function BadgeGrid({ badges }: BadgeGridProps) {
     <section aria-labelledby="badges-title">
       <div className="mb-3 flex items-baseline justify-between">
         <h2 id="badges-title" className="text-lg font-semibold">
-          Badges
+          ব্যাজ
         </h2>
         <p className="text-sm text-muted-foreground">
-          {earnedCount} of {badges.length} earned
+          {badges.length}টার মধ্যে {earnedCount}টা পকেটে
         </p>
       </div>
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">

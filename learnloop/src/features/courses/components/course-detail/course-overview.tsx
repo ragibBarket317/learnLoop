@@ -20,7 +20,7 @@ export function CourseOverview({ course, pace, predictedDate }: CourseOverviewPr
   const progress = getCourseProgress(course);
 
   return (
-    <section className="mb-6 flex flex-col gap-6 rounded-xl border bg-card p-6">
+    <section className="mb-6 flex flex-col gap-6 rounded-xl border bg-card p-4 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-3">
@@ -28,7 +28,7 @@ export function CourseOverview({ course, pace, predictedDate }: CourseOverviewPr
             <CourseStatusBadge status={course.status} />
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            {course.author && <span>by {course.author}</span>}
+            {course.author && <span>{course.author}-এর কোর্স</span>}
             {course.sourceUrl && (
               <a
                 href={course.sourceUrl}
@@ -36,7 +36,7 @@ export function CourseOverview({ course, pace, predictedDate }: CourseOverviewPr
                 rel="noreferrer"
                 className="flex items-center gap-1 text-primary hover:underline"
               >
-                Course page
+                কোর্স পেজ
                 <ExternalLinkIcon className="size-3.5" />
               </a>
             )}
@@ -53,8 +53,8 @@ export function CourseOverview({ course, pace, predictedDate }: CourseOverviewPr
       <Progress value={progress.percent} className="h-3" />
 
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <OverviewStat label="Lessons done" value={`${progress.done} of ${progress.total}`} />
-        <OverviewStat label="Lessons left" value={progress.remaining} />
+        <OverviewStat label="লেসন শেষ" value={`${progress.total}টার মধ্যে ${progress.done}টা`} />
+        <OverviewStat label="লেসন বাকি" value={progress.remaining} />
         <FinishStats
           predictedDate={predictedDate}
           targetEndDate={course.targetEndDate}

@@ -8,7 +8,7 @@ import { BookList } from "@/features/books/components/book-list/book-list";
 import { getBooks } from "@/features/books/queries";
 
 export const metadata: Metadata = {
-  title: "Books",
+  title: "বই",
 };
 
 export default async function BooksPage() {
@@ -17,8 +17,8 @@ export default async function BooksPage() {
   return (
     <>
       <PageHeader
-        title="Books"
-        description="Read your PDFs here, ten pages at a time. Your place is saved as you go."
+        title="আমার বইয়ের তাক"
+        description="এখানে PDF পড়ো, দশ পৃষ্ঠা করে করে। কোথায় থেমেছিলে, আমরা মনে রাখি।"
         actions={
           <Button asChild>
             <Link href="/books/new">

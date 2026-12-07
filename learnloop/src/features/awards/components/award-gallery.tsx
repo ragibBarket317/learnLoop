@@ -12,14 +12,14 @@ export function AwardGallery({ awards }: AwardGalleryProps) {
   return (
     <section aria-labelledby="awards-title">
       <h2 id="awards-title" className="mb-3 text-lg font-semibold">
-        Module and course awards
+        মডিউল আর কোর্সের ট্রফি
       </h2>
 
       {awards.length === 0 ? (
         <EmptyState
           icon={TrophyIcon}
-          title="Your first award is one module away"
-          description="Finish every lesson in a module to earn an award you can download and share."
+          title="প্রথম ট্রফি মাত্র একটা মডিউল দূরে 🏃"
+          description="একটা মডিউলের সব লেসন শেষ করো, ডাউনলোড করে সবাইকে দেখানোর মতো একটা ট্রফি পাবে।"
         />
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">

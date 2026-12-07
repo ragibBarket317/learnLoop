@@ -36,7 +36,7 @@ export function CourseImportForm() {
 
     const checked = importCourseSchema.safeParse({ ...details, modules, asDraft });
     if (!checked.success) {
-      toast.error("This course can't be saved yet", {
+      toast.error("কোর্সটা এখনো সেভ করা যাচ্ছে না 🤔", {
         description: describeImportIssue(checked.error),
       });
       return;
@@ -46,10 +46,10 @@ export function CourseImportForm() {
 
     try {
       const { course } = await importCourse(checked.data);
-      toast.success(asDraft ? "Draft saved" : "Course added", {
+      toast.success(asDraft ? "খসড়া সেভ হলো 📝" : "কোর্স যোগ হলো! 🎉", {
         description: asDraft
-          ? `${course.title} stays in your drafts until you start it.`
-          : `${course.title} is ready with ${course.modules.length} modules.`,
+          ? `শুরু না করা পর্যন্ত ${course.title} খসড়াতেই থাকবে।`
+          : `${course.title} রেডি, ${course.modules.length}টা মডিউল নিয়ে। চলো শুরু করি!`,
       });
       router.push(`/courses/${course.id}`);
     } catch (error) {

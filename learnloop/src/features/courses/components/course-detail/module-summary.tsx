@@ -33,7 +33,7 @@ export function ModuleSummary({ module, moduleNumber, predictedDate }: ModuleSum
         <span className="font-semibold">{module.title}</span>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
           <span>
-            {progress.done}/{progress.total} lessons
+            {progress.done}/{progress.total} লেসন
           </span>
           {showPrediction ? (
             <PredictedDateBadge date={predictedDate} />

@@ -4,6 +4,7 @@ import { AppHeader } from "./app-header";
 import { AppSidebar } from "./app-sidebar";
 import { MobileNav, MobileNavLinks } from "./mobile-nav";
 import { PageLoading } from "@/components/shared/page-loading";
+import { SidebarStreak } from "@/features/habits/components/sidebar-streak";
 
 type AppShellProps = {
   children: React.ReactNode;
@@ -22,7 +23,13 @@ export function AppShell({ children }: AppShellProps) {
         </main>
       </div>
       <Suspense fallback={<MobileNavLinks />}>
-        <MobileNav />
+        <MobileNav
+          sidebarFooter={
+            <Suspense>
+              <SidebarStreak />
+            </Suspense>
+          }
+        />
       </Suspense>
     </div>
   );

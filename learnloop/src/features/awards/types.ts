@@ -1,4 +1,4 @@
-export type BadgeIcon = "sparkles" | "flame" | "zap" | "layers" | "graduation" | "book";
+export type BadgeIcon = "sparkles" | "flame" | "zap" | "layers" | "graduation" | "book" | "timer" | "rocket";
 
 export type Badge = {
   key: string;
@@ -6,6 +6,18 @@ export type Badge = {
   description: string;
   icon: BadgeIcon;
   earnedAt?: string;
+};
+
+/** The badge the user is closest to earning, with how far along they are. */
+export type NextBadge = {
+  key: string;
+  title: string;
+  description: string;
+  icon: BadgeIcon;
+  current: number;
+  target: number;
+  /** What is counted, e.g. "day streak" or "lessons". */
+  unit: string;
 };
 
 export type AwardType = "module" | "course";

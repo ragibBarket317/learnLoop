@@ -19,11 +19,11 @@ export function getUserFolder(user: UserDocument) {
 function getCredentials(user: UserDocument): Credentials {
   const { cloudName, apiKey, apiSecretEncrypted } = user.cloudinary ?? {};
   if (!cloudName || !apiKey || !apiSecretEncrypted) {
-    throw badRequest("Connect your Cloudinary account in Settings first.");
+    throw badRequest("আগে সেটিংসে গিয়ে Cloudinary অ্যাকাউন্ট জুড়ে দাও।");
   }
 
   const apiSecret = decryptSecret(apiSecretEncrypted);
-  if (!apiSecret) throw badRequest("Your Cloudinary secret can't be read. Save it again in Settings.");
+  if (!apiSecret) throw badRequest("Cloudinary secret পড়া যাচ্ছে না। সেটিংসে গিয়ে আবার সেভ করো।");
 
   return { cloudName, apiKey, apiSecret };
 }
@@ -43,10 +43,10 @@ function sign(params: Record<string, string | number>, apiSecret: string) {
 
 async function readCloudinaryError(response: Response) {
   const data = await response.json().catch(() => null);
-  const message = (data?.error?.message as string | undefined) ?? `Cloudinary answered ${response.status}.`;
+  const message = (data?.error?.message as string | undefined) ?? `Cloudinary ${response.status} উত্তর দিয়েছে।`;
 
   if (message.includes("missing permissions")) {
-    return "Your Cloudinary API key isn't allowed to do this. Give it a role with full access in Cloudinary → Settings → API Keys, then save the key here again.";
+    return "তোমার Cloudinary API key-র এই কাজের অনুমতি নেই। Cloudinary → Settings → API Keys-এ গিয়ে পুরো অ্যাক্সেস দাও, তারপর এখানে আবার সেভ করো।";
   }
   return message;
 }
@@ -58,9 +58,9 @@ async function ping(credentials: Credentials) {
   });
 
   if (response.status === 401 || response.status === 403) {
-    throw badRequest("Cloudinary didn't accept this API key and secret.");
+    throw badRequest("Cloudinary এই API key আর secret মানল না।");
   }
-  if (response.status === 404) throw badRequest("No Cloudinary account with this cloud name.");
+  if (response.status === 404) throw badRequest("এই cloud name-এ কোনো Cloudinary অ্যাকাউন্ট নেই।");
   if (!response.ok) throw badRequest(await readCloudinaryError(response));
 }
 
@@ -113,7 +113,7 @@ export type UploadedPdf = {
 
 /** Reads the uploaded file back from Cloudinary, so page counts can't be faked by the browser. */
 export async function getUploadedPdf(user: UserDocument, publicId: string): Promise<UploadedPdf> {
-  if (!publicId.startsWith(`${getUserFolder(user)}/`)) throw badRequest("This file isn't yours.");
+  if (!publicId.startsWith(`${getUserFolder(user)}/`)) throw badRequest("এই ফাইলটা তোমার না 🤨");
 
   const credentials = getCredentials(user);
   const url = `${API_BASE}/${credentials.cloudName}/resources/image/upload/${publicId}?pages=true`;
@@ -122,7 +122,7 @@ export async function getUploadedPdf(user: UserDocument, publicId: string): Prom
     cache: "no-store",
   });
 
-  if (response.status === 404) throw badRequest("The upload wasn't found on Cloudinary. Try again.");
+  if (response.status === 404) throw badRequest("Cloudinary-তে আপলোডটা খুঁজে পাওয়া গেল না। আবার চেষ্টা করো।");
   if (!response.ok) throw badRequest(await readCloudinaryError(response));
 
   const data = (await response.json()) as {
@@ -133,7 +133,7 @@ export async function getUploadedPdf(user: UserDocument, publicId: string): Prom
     format: string;
   };
 
-  if (data.format !== "pdf") throw badRequest("Only PDF files can be added as books.");
+  if (data.format !== "pdf") throw badRequest("বই হিসেবে শুধু PDF দেওয়া যাবে।");
 
   return {
     publicId: data.public_id,
@@ -170,17 +170,17 @@ export async function deleteUploadedPdfs(user: UserDocument, publicIds: string[]
         cache: "no-store",
       });
     } catch {
-      throw badRequest("Couldn't reach Cloudinary to delete the PDF. Check your connection and try again.");
+      throw badRequest("PDF মুছতে Cloudinary পর্যন্ত পৌঁছানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করো।");
     }
 
     if (!response.ok) {
-      throw badRequest(`Cloudinary didn't delete the PDF. ${await readCloudinaryError(response)}`);
+      throw badRequest(`Cloudinary PDF টা মুছল না। ${await readCloudinaryError(response)}`);
     }
 
     const data = (await response.json().catch(() => ({}))) as { deleted?: Record<string, string> };
     const notDeleted = batch.filter((id) => !["deleted", "not_found"].includes(data.deleted?.[id] ?? ""));
     if (notDeleted.length > 0) {
-      throw badRequest(`Cloudinary didn't delete ${notDeleted.length} of the PDF files. Try again.`);
+      throw badRequest(`Cloudinary ${notDeleted.length}টা PDF মুছতে পারেনি। আবার চেষ্টা করো।`);
     }
   }
 }

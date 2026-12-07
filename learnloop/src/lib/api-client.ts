@@ -46,12 +46,12 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new ApiError(response.status, data.error ?? "Something went wrong. Try again.");
+    throw new ApiError(response.status, data.error ?? "কিছু একটা গড়বড় হয়ে গেল 😵 আবার চেষ্টা করো।");
   }
 
   return data as T;
 }
 
 export function getErrorMessage(error: unknown) {
-  return error instanceof Error ? error.message : "Something went wrong. Try again.";
+  return error instanceof Error ? error.message : "কিছু একটা গড়বড় হয়ে গেল 😵 আবার চেষ্টা করো।";
 }

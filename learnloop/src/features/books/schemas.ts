@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-const title = z.string().trim().min(1, "Enter a title.").max(300, "Keep the title under 300 characters.");
-const pagesPerSection = z.number().int().min(1, "At least 1 page.").max(200, "At most 200 pages.");
+const title = z.string().trim().min(1, "বইয়ের নামটা দাও।").max(300, "নাম ৩০০ অক্ষরের মধ্যে রাখো।");
+const pagesPerSection = z.number().int().min(1, "কমপক্ষে ১ পৃষ্ঠা।").max(200, "সর্বোচ্চ ২০০ পৃষ্ঠা।");
 const publicId = z.string().trim().min(1).max(300);
 const originalName = z.string().trim().max(300).default("");
 

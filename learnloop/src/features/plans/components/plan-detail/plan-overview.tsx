@@ -39,16 +39,16 @@ export function PlanOverview({ plan, today, onChangePlan }: PlanOverviewProps) {
             {plan.weeklyHours && (
               <span className="flex items-center gap-1.5">
                 <ClockIcon className="size-4" />
-                {plan.weeklyHours} h/week
+                সপ্তাহে {plan.weeklyHours} ঘণ্টা
               </span>
             )}
             <span className="flex items-center gap-1.5">
               <FlagIcon className="size-4" />
-              {progress.milestonesDone}/{progress.milestonesTotal} milestones
+              {progress.milestonesDone}/{progress.milestonesTotal} মাইলস্টোন
             </span>
             <span className="flex items-center gap-1.5">
               <ListChecksIcon className="size-4" />
-              {progress.tasksDone}/{progress.tasksTotal} tasks
+              {progress.tasksDone}/{progress.tasksTotal} কাজ
             </span>
           </div>
         </div>
@@ -63,18 +63,18 @@ export function PlanOverview({ plan, today, onChangePlan }: PlanOverviewProps) {
       {current && (
         <div className="flex flex-col gap-2 rounded-xl border border-primary/40 bg-primary/5 p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-primary">Focus now</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-primary">এখন এটাতে ফোকাস 🎯</span>
             <MilestoneTimingBadge milestone={current} today={today} />
           </div>
           <p className="font-semibold">{current.title}</p>
           {openTasks.length > 0 ? (
             <p className="text-sm text-muted-foreground">
-              Next: {openTasks.find((task) => task.status === "doing")?.title ?? openTasks[0].title}
-              {openTasks.length > 1 ? ` (+${openTasks.length - 1} more)` : ""}
+              এরপর: {openTasks.find((task) => task.status === "doing")?.title ?? openTasks[0].title}
+              {openTasks.length > 1 ? ` (আরও ${openTasks.length - 1}টা)` : ""}
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              {current.gate ? `Tasks done. Check the gate: ${current.gate}` : "Tasks done. Mark the milestone done to move on."}
+              {current.gate ? `সব কাজ শেষ! এবার শর্তটা মিলিয়ে নাও: ${current.gate}` : "সব কাজ শেষ! মাইলস্টোনে টিক দিয়ে সামনে এগোও 🚀"}
             </p>
           )}
         </div>

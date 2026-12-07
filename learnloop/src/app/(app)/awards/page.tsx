@@ -6,7 +6,7 @@ import { BadgeGrid } from "@/features/awards/components/badge-grid";
 import { getAwards, getBadges } from "@/features/awards/queries";
 
 export const metadata: Metadata = {
-  title: "Awards",
+  title: "ট্রফি",
 };
 
 export default async function AwardsPage() {
@@ -15,8 +15,8 @@ export default async function AwardsPage() {
   return (
     <>
       <PageHeader
-        title="Trophy room"
-        description="Badges for good habits, awards for every module and course you finish."
+        title="ট্রফি রুম 🏆"
+        description="ভালো অভ্যাসের জন্য ব্যাজ, আর প্রতিটা মডিউল-কোর্স শেষ করার জন্য ট্রফি।"
       />
       <div className="flex flex-col gap-8">
         <BadgeGrid badges={badges} />

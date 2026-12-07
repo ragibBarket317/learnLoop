@@ -112,7 +112,7 @@ export function BookReader({ book, initialPage }: BookReaderProps) {
         title={book.title}
         page={page}
         totalPages={book.totalPages}
-        sectionLabel={`Section ${sectionNumber} · pages ${sectionStart}–${sectionEnd} · ${page - sectionStart + 1} of ${sectionEnd - sectionStart + 1}`}
+        sectionLabel={`সেকশন ${sectionNumber} · পৃষ্ঠা ${sectionStart}–${sectionEnd} · ${sectionEnd - sectionStart + 1}টার মধ্যে ${page - sectionStart + 1}`}
         mode={mode}
         zoom={zoom}
         isFullscreen={isFullscreen}
@@ -157,7 +157,7 @@ export function BookReader({ book, initialPage }: BookReaderProps) {
           )}
           {src === failedSrc && (
             <p className="mt-6 rounded-lg bg-black/60 p-4 text-sm text-white">
-              This page couldn&apos;t be loaded. Check your connection and try the page again.
+              পৃষ্ঠাটা লোড হলো না 😕 ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করো।
             </p>
           )}
         </div>
@@ -168,7 +168,7 @@ export function BookReader({ book, initialPage }: BookReaderProps) {
           ← Previous
         </button>
         <span className="text-xs opacity-70 tabular-nums">
-          {Math.round((page / book.totalPages) * 100)}% of the book
+          বইয়ের {Math.round((page / book.totalPages) * 100)}% শেষ
         </span>
         <button
           onClick={() => goTo(page + 1)}

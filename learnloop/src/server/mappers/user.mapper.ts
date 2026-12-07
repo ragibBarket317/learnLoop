@@ -16,6 +16,8 @@ export function toUserDto(user: UserDocument): User {
     email: user.email,
     timezone: user.timezone,
     dailyGoal: user.dailyGoal,
+    motivation: user.motivation ?? "",
+    teachingStyle: user.teachingStyle ?? "",
     xp: user.xp,
     streak: {
       current: getVisibleStreak(user.streak, getUserToday(user)),
@@ -35,6 +37,11 @@ export function toUserDto(user: UserDocument): User {
       ),
       cloudName: user.cloudinary?.cloudName ?? undefined,
       apiKeyHint: user.cloudinary?.apiKey ? `••••${user.cloudinary.apiKey.slice(-4)}` : undefined,
+    },
+    resend: {
+      connected: Boolean(user.resend?.apiKeyEncrypted),
+      apiKeyHint: user.resend?.apiKeyHint ? `re_••••${user.resend.apiKeyHint}` : undefined,
+      from: user.resend?.from ?? undefined,
     },
   };
 }

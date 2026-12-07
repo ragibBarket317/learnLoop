@@ -5,7 +5,7 @@ import { BookReader } from "@/features/books/components/reader/book-reader";
 import { getBookById } from "@/features/books/queries";
 
 export const metadata: Metadata = {
-  title: "Reading",
+  title: "পড়ছি",
 };
 
 export default async function ReadBookPage({ params, searchParams }: PageProps<"/books/[bookId]/read">) {

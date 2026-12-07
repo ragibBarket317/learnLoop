@@ -1,38 +1,16 @@
 import "server-only";
 
 import { getEnv } from "../config/env";
-
-function escapeHtml(text: string) {
-  return text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-function layout(content: string) {
-  return `
-  <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#1b2140">
-    <p style="font-weight:bold;font-size:18px;margin:0 0 24px">LearnLoop</p>
-    ${content}
-    <p style="color:#5d6485;font-size:12px;margin-top:32px">
-      You can change which emails you get in Settings.
-    </p>
-  </div>`;
-}
-
-function button(label: string, href: string) {
-  return `<a href="${href}" style="display:inline-block;background:#2f44c9;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">${label}</a>`;
-}
+import { button, escapeHtml, layout } from "./email-layout";
 
 export function passwordResetEmail(name: string, resetUrl: string) {
   return {
-    subject: "Reset your LearnLoop password",
+    subject: "LearnLoop পাসওয়ার্ড ভুলে গেছ? চলো ঠিক করি 🔑",
     html: layout(`
-      <p>Hi ${escapeHtml(name)},</p>
-      <p>Use the button below to set a new password. The link works for 30 minutes.</p>
-      <p>${button("Set a new password", resetUrl)}</p>
-      <p style="color:#5d6485">If you didn't ask for this, you can ignore this email.</p>
+      <p>হ্যালো ${escapeHtml(name)},</p>
+      <p>নিচের বাটনে চাপ দিয়ে নতুন পাসওয়ার্ড বানাও। লিংকটা ৩০ মিনিট কাজ করবে।</p>
+      <p>${button("নতুন পাসওয়ার্ড বানাও", resetUrl)}</p>
+      <p style="color:#5d6485">তুমি না চেয়ে থাকলে এই ইমেইলটা নিশ্চিন্তে ইগনোর করো।</p>
     `),
   };
 }
@@ -48,11 +26,11 @@ export function reminderDigestEmail(name: string, items: DigestItem[]) {
     .join("");
 
   return {
-    subject: items.length === 1 ? items[0].title : `${items.length} things need your attention`,
+    subject: items.length === 1 ? items[0].title : `${items.length}টা জিনিস তোমার অপেক্ষায় 👀`,
     html: layout(`
-      <p>Hi ${escapeHtml(name)},</p>
+      <p>হ্যালো ${escapeHtml(name)},</p>
       <ul style="padding-left:18px">${list}</ul>
-      <p>${button("Open LearnLoop", `${getEnv().APP_URL}/dashboard`)}</p>
+      <p>${button("LearnLoop খোলো", `${getEnv().APP_URL}/dashboard`)}</p>
     `),
   };
 }
@@ -66,16 +44,27 @@ type WeeklyReport = {
 
 export function weeklyReportEmail(name: string, report: WeeklyReport) {
   return {
-    subject: `Your week: ${report.lessons} lessons`,
+    subject: `তোমার সপ্তাহ: ${report.lessons}টা লেসন 📊`,
     html: layout(`
-      <p>Hi ${escapeHtml(name)}, here is your week.</p>
+      <p>হ্যালো ${escapeHtml(name)}, এই নাও তোমার সপ্তাহের হিসাব।</p>
       <table style="border-collapse:collapse;margin:16px 0">
-        <tr><td style="padding:4px 16px 4px 0">Lessons done</td><td><b>${report.lessons}</b></td></tr>
-        <tr><td style="padding:4px 16px 4px 0">Days you learned</td><td><b>${report.activeDays} of 7</b></td></tr>
-        <tr><td style="padding:4px 16px 4px 0">Current streak</td><td><b>${report.streak} days</b></td></tr>
-        <tr><td style="padding:4px 16px 4px 0">Total XP</td><td><b>${report.xp}</b></td></tr>
+        <tr><td style="padding:4px 16px 4px 0">লেসন শেষ</td><td><b>${report.lessons}</b></td></tr>
+        <tr><td style="padding:4px 16px 4px 0">শেখার দিন</td><td><b>৭ দিনের মধ্যে ${report.activeDays}</b></td></tr>
+        <tr><td style="padding:4px 16px 4px 0">এখনকার স্ট্রিক</td><td><b>${report.streak} দিন 🔥</b></td></tr>
+        <tr><td style="padding:4px 16px 4px 0">মোট XP</td><td><b>${report.xp}</b></td></tr>
       </table>
-      <p>${button("See your stats", `${getEnv().APP_URL}/stats`)}</p>
+      <p>${button("পুরো হিসাব দেখো", `${getEnv().APP_URL}/stats`)}</p>
+    `),
+  };
+}
+
+export function testEmail(name: string) {
+  return {
+    subject: "LearnLoop টেস্ট ইমেইল 📬",
+    html: layout(`
+      <p>হ্যালো ${escapeHtml(name)},</p>
+      <p>এই ইমেইলটা পেয়েছ মানে তোমার Resend সেটআপ একদম ঠিকঠাক কাজ করছে 🎉</p>
+      <p>এখন থেকে রিমাইন্ডার, সাপ্তাহিক রিপোর্ট আর ফিরে আসার ইমেইল এই পথেই যাবে।</p>
     `),
   };
 }

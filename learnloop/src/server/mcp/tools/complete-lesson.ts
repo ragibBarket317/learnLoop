@@ -39,7 +39,8 @@ export function registerCompleteLesson(server: McpServer, user: UserDocument) {
         return textResult([
           `Done. +${result.xpEarned} XP. Streak: ${result.streak} days.`,
           result.dailyGoalReached && "Daily goal reached.",
-          result.completedModule && `Module complete: ${result.completedModule.title}.`,
+          result.completedModule &&
+            `Module complete: ${result.completedModule.title}${result.completedModule.finishedOnTime ? " (on time, bonus XP)" : ""}.`,
           result.courseCompleted && "The whole course is complete.",
           ...result.newBadges.map((badge) => `New badge: ${badge}.`),
           next ? `Next lesson: ${next.lesson.title} (id: ${next.lesson.id})` : "No lessons left.",

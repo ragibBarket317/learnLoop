@@ -5,6 +5,8 @@ export const XP_PER_LEVEL = 150;
 export const XP_REWARDS = {
   lesson: 10,
   module: 50,
+  /** Extra XP when a module is finished on or before its deadline. */
+  moduleOnTime: 25,
   course: 200,
 };
 

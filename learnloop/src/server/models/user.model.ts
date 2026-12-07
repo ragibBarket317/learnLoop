@@ -6,6 +6,10 @@ export interface UserFields {
   passwordHash: string;
   timezone: string;
   dailyGoal: number;
+  // In the user's own words, why they are learning. Shown on the dashboard and in come-back emails.
+  motivation: string;
+  // How the user wants Claude to teach, in their own words. Sent to Claude with every lesson.
+  teachingStyle: string;
   xp: number;
   streak: {
     current: number;
@@ -32,6 +36,12 @@ export interface UserFields {
     apiKey: string | null;
     apiSecretEncrypted: string | null;
   };
+  // The user's own Resend account, used to send their emails. The API key is encrypted.
+  resend: {
+    apiKeyEncrypted: string | null;
+    apiKeyHint: string | null;
+    from: string | null;
+  };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -43,6 +53,8 @@ const userSchema = new Schema<UserFields>(
     passwordHash: { type: String, required: true },
     timezone: { type: String, required: true, default: "Asia/Dhaka" },
     dailyGoal: { type: Number, required: true, default: 1, min: 1, max: 10 },
+    motivation: { type: String, trim: true, default: "" },
+    teachingStyle: { type: String, trim: true, default: "" },
     xp: { type: Number, required: true, default: 0 },
     streak: {
       current: { type: Number, required: true, default: 0 },
@@ -66,6 +78,11 @@ const userSchema = new Schema<UserFields>(
       cloudName: { type: String, trim: true, default: null },
       apiKey: { type: String, trim: true, default: null },
       apiSecretEncrypted: { type: String, default: null },
+    },
+    resend: {
+      apiKeyEncrypted: { type: String, default: null },
+      apiKeyHint: { type: String, default: null },
+      from: { type: String, trim: true, default: null },
     },
   },
   { timestamps: true },

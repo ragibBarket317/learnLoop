@@ -9,10 +9,10 @@ import { updateCourse } from "../api";
 import type { CourseStatus } from "../types";
 
 const successMessages: Record<CourseStatus, string> = {
-  draft: "Moved to drafts",
-  active: "Course started",
-  paused: "Course paused",
-  completed: "Course completed",
+  draft: "খসড়ায় পাঠিয়ে দিলাম 📝",
+  active: "কোর্স শুরু! চলো ফাটিয়ে দিই 🚀",
+  paused: "কোর্স বিরতিতে। বেশিদিন না কিন্তু 😴",
+  completed: "কোর্স শেষ! তুমি তো জিনিয়াস 🎓",
 };
 
 /** Changes a course's status, shows a toast and reloads the page data. */

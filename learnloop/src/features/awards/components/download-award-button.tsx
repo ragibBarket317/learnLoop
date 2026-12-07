@@ -32,7 +32,7 @@ export function DownloadAwardButton({
       link.href = dataUrl;
       link.click();
     } catch {
-      toast.error("Couldn't create the image. Try again.");
+      toast.error("ছবি বানানো গেল না 😕 আবার চেষ্টা করো।");
     } finally {
       setIsSaving(false);
     }

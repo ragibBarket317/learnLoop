@@ -19,9 +19,9 @@ export function ActivityHeatmap({ activity }: ActivityHeatmapProps) {
   const weeks = buildHeatmapWeeks(activity);
 
   return (
-    <section aria-labelledby="heatmap-title" className="rounded-xl border bg-card p-6">
+    <section aria-labelledby="heatmap-title" className="rounded-xl border bg-card p-4 sm:p-6">
       <h2 id="heatmap-title" className="mb-4 text-lg font-semibold">
-        Learning days
+        শেখার দিনগুলো 📅
       </h2>
       <div className="overflow-x-auto pb-2">
         <div className="flex w-fit gap-1">
@@ -32,7 +32,7 @@ export function ActivityHeatmap({ activity }: ActivityHeatmapProps) {
                   <span
                     key={day.date}
                     className={cn("size-3.5 rounded-[3px]", levelClasses[day.level])}
-                    title={`${formatDate(day.date)}: ${day.lessonsDone} lessons`}
+                    title={`${formatDate(day.date)}: ${day.lessonsDone}টা লেসন`}
                   />
                 ) : (
                   <span key={`empty-${dayIndex}`} className="size-3.5" />
@@ -43,11 +43,11 @@ export function ActivityHeatmap({ activity }: ActivityHeatmapProps) {
         </div>
       </div>
       <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
-        Less
+        কম
         {levelClasses.map((className) => (
           <span key={className} className={cn("size-3 rounded-[3px]", className)} />
         ))}
-        More
+        বেশি
       </div>
     </section>
   );

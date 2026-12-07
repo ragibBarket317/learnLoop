@@ -5,7 +5,7 @@ import { BookAddForm } from "@/features/books/components/book-add/book-add-form"
 import { getCurrentUser } from "@/features/user/queries";
 
 export const metadata: Metadata = {
-  title: "Add book",
+  title: "বই যোগ করো",
 };
 
 export default async function NewBookPage() {
@@ -14,8 +14,8 @@ export default async function NewBookPage() {
   return (
     <>
       <PageHeader
-        title="Add a book"
-        description="Upload a PDF. If the book comes in parts, add the first part now and the rest later."
+        title="নতুন বই যোগ করো 📖"
+        description="একটা PDF আপলোড করো। বই কয়েক ভাগে থাকলে প্রথম ভাগটা এখন দাও, বাকিগুলো পরে।"
       />
       <BookAddForm cloudinaryConnected={user.cloudinary.connected} />
     </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -7,6 +8,7 @@ import { getErrorMessage } from "@/lib/api-client";
 import { startOfToday, toDateKey } from "@/lib/dates";
 import { useCourse } from "../../hooks/use-course";
 import { getLearningPace, predictFinishDates } from "../../lib/predict-finish";
+import { LESSON_UNDONE_MESSAGE } from "../../lib/completion-messages";
 import { showCompletionFeedback } from "../../lib/show-completion-feedback";
 import type { CompleteLessonResult, Course } from "../../types";
 import { CourseOverview } from "./course-overview";
@@ -21,6 +23,7 @@ type CourseWorkspaceProps = {
 };
 
 export function CourseWorkspace({ initialCourse, dailyGoal }: CourseWorkspaceProps) {
+  const router = useRouter();
   const { course, toggleLesson, saveNotes } = useCourse(initialCourse);
   const [completedModule, setCompletedModule] = useState<CompletedModule | null>(null);
 
@@ -31,13 +34,15 @@ export function CourseWorkspace({ initialCourse, dailyGoal }: CourseWorkspacePro
   async function handleToggleLesson(lessonId: string) {
     try {
       const result = await toggleLesson(lessonId);
+      // Updates the points and streak in the header.
+      router.refresh();
 
       if (!result) {
-        toast("Lesson marked as not done");
+        toast(LESSON_UNDONE_MESSAGE);
         return;
       }
 
-      showCompletionFeedback(result);
+      showCompletionFeedback(result, { moduleDialogShown: true });
       if (result.completedModule) setCompletedModule(result.completedModule);
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -47,7 +52,7 @@ export function CourseWorkspace({ initialCourse, dailyGoal }: CourseWorkspacePro
   async function handleSaveNotes(lessonId: string, notes: string) {
     try {
       await saveNotes(lessonId, notes);
-      toast.success("Notes saved");
+      toast.success("নোট সেভ হয়ে গেছে 📝");
     } catch (error) {
       toast.error(getErrorMessage(error));
     }

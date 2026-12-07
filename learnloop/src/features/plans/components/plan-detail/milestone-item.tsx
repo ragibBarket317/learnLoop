@@ -77,7 +77,7 @@ export function MilestoneItem({ milestone, number, isCurrent, today, actions }: 
           <span className="flex flex-1 flex-col gap-0.5">
             <span className={cn("font-medium", isDone && "text-muted-foreground")}>{milestone.title}</span>
             <span className="text-xs text-muted-foreground">
-              {tasksDone}/{milestone.tasks.length} tasks{isCurrent ? " · current" : ""}
+              {tasksDone}/{milestone.tasks.length} কাজ{isCurrent ? " · এখন এটা চলছে" : ""}
             </span>
           </span>
           <MilestoneTimingBadge milestone={milestone} today={today} />
@@ -86,20 +86,20 @@ export function MilestoneItem({ milestone, number, isCurrent, today, actions }: 
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-8" aria-label="Milestone actions">
+            <Button variant="ghost" size="icon" className="size-8" aria-label="Milestone options">
               <EllipsisIcon />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setEditing(true)}>
               <PencilIcon />
-              Edit title, gate, date
+              Edit name, gate and date
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() =>
                 withToast(
                   () => actions.changeMilestone(milestone.id, { done: !isDone }),
-                  isDone ? "Milestone reopened" : "Milestone done",
+                  isDone ? "মাইলস্টোন আবার খোলা হলো" : "মাইলস্টোন খতম! 🚩",
                 )
               }
             >
@@ -111,7 +111,7 @@ export function MilestoneItem({ milestone, number, isCurrent, today, actions }: 
               className="text-destructive"
               onSelect={() => {
                 if (window.confirm(`Delete "${milestone.title}" and its tasks?`)) {
-                  withToast(() => actions.removeMilestone(milestone.id), "Milestone deleted");
+                  withToast(() => actions.removeMilestone(milestone.id), "মাইলস্টোন মুছে গেছে 🗑️");
                 }
               }}
             >
@@ -126,7 +126,7 @@ export function MilestoneItem({ milestone, number, isCurrent, today, actions }: 
         <div className="flex flex-col gap-2 border-t px-1 pb-4 pt-2">
           {milestone.gate && (
             <p className="mx-3 rounded-lg bg-muted/60 px-3 py-2 text-sm">
-              <span className="font-medium">Gate: </span>
+              <span className="font-medium">শর্ত: </span>
               {milestone.gate}
             </p>
           )}
@@ -146,12 +146,12 @@ export function MilestoneItem({ milestone, number, isCurrent, today, actions }: 
           {allTasksDone && !isDone && (
             <div className="mx-3 mt-1 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-2 text-sm">
               <span className="text-muted-foreground">
-                All tasks done.{milestone.gate ? " Have you met the gate?" : ""}
+                সব কাজ শেষ! 🎉{milestone.gate ? " শর্তটা পূরণ হয়েছে তো?" : ""}
               </span>
               <Button
                 size="sm"
                 onClick={() =>
-                  withToast(() => actions.changeMilestone(milestone.id, { done: true }), "Milestone done")
+                  withToast(() => actions.changeMilestone(milestone.id, { done: true }), "মাইলস্টোন খতম! 🚩")
                 }
               >
                 <CheckCircle2Icon />
@@ -166,7 +166,7 @@ export function MilestoneItem({ milestone, number, isCurrent, today, actions }: 
         milestone={milestone}
         open={editing}
         onOpenChange={setEditing}
-        onSave={(input) => withToast(() => actions.changeMilestone(milestone.id, input), "Milestone saved")}
+        onSave={(input) => withToast(() => actions.changeMilestone(milestone.id, input), "মাইলস্টোন সেভ হলো")}
       />
     </li>
   );

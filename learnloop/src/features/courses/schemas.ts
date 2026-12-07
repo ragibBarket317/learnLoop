@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use a date like 2026-12-31.");
+const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "তারিখটা 2026-12-31 এর মতো করে দাও।");
 export const OUTLINE_LIMITS = {
   titleLength: 300,
   modulesPerCourse: 300,
@@ -10,46 +10,46 @@ export const OUTLINE_LIMITS = {
 const title = z
   .string()
   .trim()
-  .min(1, "Enter a title.")
-  .max(OUTLINE_LIMITS.titleLength, `Keep titles under ${OUTLINE_LIMITS.titleLength} characters.`);
+  .min(1, "একটা নাম তো দাও!")
+  .max(OUTLINE_LIMITS.titleLength, `নাম ${OUTLINE_LIMITS.titleLength} অক্ষরের মধ্যে রাখো, উপন্যাস না 😅`);
 const optionalText = z.string().trim().max(500).optional().or(z.literal(""));
 
 const lessonList = z
   .array(title)
   .max(
     OUTLINE_LIMITS.lessonsPerModule,
-    `A module can have up to ${OUTLINE_LIMITS.lessonsPerModule} lessons. Split it into more modules.`,
+    `একটা মডিউলে সর্বোচ্চ ${OUTLINE_LIMITS.lessonsPerModule}টা লেসন। ভাগ করে কয়েকটা মডিউল বানাও।`,
   );
 
 export const importCourseSchema = z.object({
   title,
   author: optionalText,
-  sourceUrl: z.url("Enter a full link starting with https://").optional().or(z.literal("")),
+  sourceUrl: z.url("https:// দিয়ে শুরু হওয়া পুরো লিংকটা দাও।").optional().or(z.literal("")),
   startDate: dateKey.optional().or(z.literal("")),
   targetEndDate: dateKey.optional().or(z.literal("")),
   asDraft: z.boolean().optional(),
   modules: z
     .array(z.object({ title, lessons: lessonList }))
-    .min(1, "Add at least one module.")
+    .min(1, "অন্তত একটা মডিউল তো লাগবে!")
     .max(
       OUTLINE_LIMITS.modulesPerCourse,
-      `A course can have up to ${OUTLINE_LIMITS.modulesPerCourse} modules.`,
+      `একটা কোর্সে সর্বোচ্চ ${OUTLINE_LIMITS.modulesPerCourse}টা মডিউল।`,
     ),
 });
 
-/** "Module 3, lesson 12: Keep titles under 300 characters." */
+/** "মডিউল 3, লেসন 12: নাম 300 অক্ষরের মধ্যে রাখো…" */
 export function describeImportIssue(error: z.ZodError) {
   const issue = error.issues[0];
-  if (!issue) return "Check the course details.";
+  if (!issue) return "কোর্সের তথ্যগুলো একবার মিলিয়ে দেখো।";
 
   const [field, moduleIndex, part, lessonIndex] = issue.path;
   let where = "";
 
-  if (field === "title") where = "Course name";
+  if (field === "title") where = "কোর্সের নাম";
   if (field === "modules" && typeof moduleIndex === "number") {
-    where = `Module ${moduleIndex + 1}`;
+    where = `মডিউল ${moduleIndex + 1}`;
     if (part === "lessons" && typeof lessonIndex === "number") {
-      where += `, lesson ${lessonIndex + 1}`;
+      where += `, লেসন ${lessonIndex + 1}`;
     }
   }
 

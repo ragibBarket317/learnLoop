@@ -1,57 +1,33 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/shared/page-header";
-import { ClaudeConnectionForm } from "@/features/settings/components/claude-connection-form";
-import { CloudinaryForm } from "@/features/settings/components/cloudinary-form";
-import { DailyGoalForm } from "@/features/settings/components/daily-goal-form";
-import { NotificationPreferencesForm } from "@/features/settings/components/notification-preferences-form";
-import { ProfileForm } from "@/features/settings/components/profile-form";
-import { SecurityForm } from "@/features/settings/components/security-form";
-import { SettingsSection } from "@/features/settings/components/settings-section";
+import { SettingsTabs } from "@/features/settings/components/settings-tabs";
+import { ClaudeTab } from "@/features/settings/components/tabs/claude-tab";
+import { CloudinaryTab } from "@/features/settings/components/tabs/cloudinary-tab";
+import { NotificationsTab } from "@/features/settings/components/tabs/notifications-tab";
+import { ProfileTab } from "@/features/settings/components/tabs/profile-tab";
+import { SecurityTab } from "@/features/settings/components/tabs/security-tab";
 import { getCurrentUser } from "@/features/user/queries";
 import { getEnv } from "@/server/config/env";
 
 export const metadata: Metadata = {
-  title: "Settings",
+  title: "সেটিংস",
 };
 
 export default async function SettingsPage() {
   const user = await getCurrentUser();
+  const env = getEnv();
 
   return (
     <>
-      <PageHeader title="Settings" />
-      <SettingsSection title="Profile" description="Your name, email and the timezone used for streaks and reminders.">
-        <ProfileForm name={user.name} email={user.email} timezone={user.timezone} />
-      </SettingsSection>
-      <SettingsSection title="Daily goal" description="How many lessons count as a learning day.">
-        <DailyGoalForm dailyGoal={user.dailyGoal} />
-      </SettingsSection>
-      <SettingsSection title="Notifications" description="Choose which reminders you get.">
-        <NotificationPreferencesForm preferences={user.notifications} />
-      </SettingsSection>
-      <SettingsSection
-        title="Connect Claude"
-        description="Let Claude teach your next lesson and tick it off here."
-      >
-        <ClaudeConnectionForm
-          connectorUrl={`${getEnv().APP_URL}/api/mcp`}
-          isConnected={user.claudeConnected}
-        />
-      </SettingsSection>
-      <SettingsSection
-        title="Cloudinary"
-        description="Your own Cloudinary account stores the PDFs of your books. The secret is saved encrypted."
-      >
-        <CloudinaryForm
-          connected={user.cloudinary.connected}
-          cloudName={user.cloudinary.cloudName}
-          apiKeyHint={user.cloudinary.apiKeyHint}
-        />
-      </SettingsSection>
-      <SettingsSection title="Password and security" description="Keep your account safe.">
-        <SecurityForm />
-      </SettingsSection>
+      <PageHeader title="সেটিংস ⚙️" />
+      <SettingsTabs>
+        <ProfileTab user={user} />
+        <NotificationsTab user={user} hasAppEmailDefault={Boolean(env.RESEND_API_KEY)} />
+        <ClaudeTab user={user} connectorUrl={`${env.APP_URL}/api/mcp`} />
+        <CloudinaryTab user={user} />
+        <SecurityTab />
+      </SettingsTabs>
     </>
   );
 }

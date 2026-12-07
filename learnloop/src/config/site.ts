@@ -1,4 +1,4 @@
 export const siteConfig = {
   name: "LearnLoop",
-  description: "Track your courses lesson by lesson and keep a daily learning habit.",
+  description: "লেসন ধরে ধরে কোর্স শেষ করো, আর প্রতিদিন শেখার নেশাটা ধরে রাখো।",
 };

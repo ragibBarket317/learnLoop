@@ -23,8 +23,13 @@ async function startDraftCourse(lesson: LessonDocument) {
   await Course.updateOne({ _id: lesson.courseId, status: "draft" }, { status: "active" });
 }
 
+/** "YYYY-MM-DD" keys compare correctly as plain strings. */
+function isOnOrBeforeDeadline(today: string, targetDate: string | null) {
+  return targetDate !== null && today <= targetDate;
+}
+
 /** Marks the module (and maybe the course) complete if this lesson was the last one. */
-async function completeParentsIfFinished(user: UserDocument, lesson: LessonDocument) {
+async function completeParentsIfFinished(user: UserDocument, lesson: LessonDocument, today: string) {
   const courseModule = await CourseModule.findById(lesson.moduleId);
   const course = await Course.findById(lesson.courseId);
   if (!courseModule || !course) return { xp: 0, completedModule: null, courseCompleted: false };
@@ -34,12 +39,17 @@ async function completeParentsIfFinished(user: UserDocument, lesson: LessonDocum
   let courseCompleted = false;
 
   if (!courseModule.completedAt && (await countUnfinished({ moduleId: courseModule._id })) === 0) {
+    // Adding a lesson re-opens a finished module but keeps its flag, so the bonus is only paid once.
+    const alreadyGotBonus = courseModule.finishedOnTime;
+    const finishedOnTime = alreadyGotBonus || isOnOrBeforeDeadline(today, courseModule.targetDate);
     courseModule.completedAt = new Date();
+    courseModule.finishedOnTime = finishedOnTime;
     await courseModule.save();
 
     const award = await giveModuleAward(user, course, courseModule);
-    completedModule = { id: courseModule.id, ...award };
+    completedModule = { id: courseModule.id, ...award, finishedOnTime };
     xp += XP_REWARDS.module;
+    if (finishedOnTime && !alreadyGotBonus) xp += XP_REWARDS.moduleOnTime;
   }
 
   if (course.status !== "completed" && (await countUnfinished({ courseId: course._id })) === 0) {
@@ -77,7 +87,7 @@ export async function completeLesson(user: UserDocument, lessonId: string): Prom
 
   await startDraftCourse(lesson);
   const { goalJustMet } = await recordLessonDone(user, today);
-  const parents = await completeParentsIfFinished(user, lesson);
+  const parents = await completeParentsIfFinished(user, lesson, today);
 
   const xpEarned = XP_REWARDS.lesson + parents.xp;
   user.xp += xpEarned;
@@ -114,7 +124,9 @@ export async function uncompleteLesson(user: UserDocument, lessonId: string) {
 
   const courseModule = await CourseModule.findById(lesson.moduleId);
   if (courseModule?.completedAt) {
+    if (courseModule.finishedOnTime) xpLost += XP_REWARDS.moduleOnTime;
     courseModule.completedAt = null;
+    courseModule.finishedOnTime = false;
     await courseModule.save();
     await removeAward(user, "module", courseModule.id);
     xpLost += XP_REWARDS.module;

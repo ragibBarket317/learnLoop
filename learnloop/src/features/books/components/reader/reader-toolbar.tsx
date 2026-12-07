@@ -50,7 +50,7 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
         READING_MODES[mode].bar,
       )}
     >
-      <Link href={`/books/${props.bookId}`} className={iconButton} aria-label="Back to the book">
+      <Link href={`/books/${props.bookId}`} className={iconButton} aria-label="Back to book">
         <ArrowLeftIcon className="size-4" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -110,7 +110,7 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
         <button
           className={iconButton}
           onClick={props.onToggleFullscreen}
-          aria-label={props.isFullscreen ? "Exit full screen" : "Full screen"}
+          aria-label={props.isFullscreen ? "Exit fullscreen" : "Fullscreen"}
         >
           {props.isFullscreen ? <ShrinkIcon className="size-4" /> : <ExpandIcon className="size-4" />}
         </button>

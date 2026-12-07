@@ -23,12 +23,12 @@ function toErrorResponse(error: unknown) {
   }
 
   if (error instanceof ZodError) {
-    const message = error.issues[0]?.message ?? "Invalid request.";
+    const message = error.issues[0]?.message ?? "অনুরোধটা ঠিকমতো আসেনি।";
     return NextResponse.json({ error: message, issues: error.issues }, { status: 400 });
   }
 
   console.error(error);
-  return NextResponse.json({ error: "Something went wrong. Try again." }, { status: 500 });
+  return NextResponse.json({ error: "কিছু একটা গড়বড় হয়ে গেল 😵 আবার চেষ্টা করো।" }, { status: 500 });
 }
 
 /** Turns thrown errors into JSON responses with the right status code. */

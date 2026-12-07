@@ -8,7 +8,7 @@ import { CourseList } from "@/features/courses/components/course-list/course-lis
 import { getCourses } from "@/features/courses/queries";
 
 export const metadata: Metadata = {
-  title: "Courses",
+  title: "কোর্স",
 };
 
 export default async function CoursesPage() {
@@ -17,8 +17,8 @@ export default async function CoursesPage() {
   return (
     <>
       <PageHeader
-        title="Courses"
-        description="Everything you're learning, module by module."
+        title="আমার কোর্সগুলো"
+        description="যা যা শিখছ, মডিউল ধরে ধরে সব এখানে।"
         actions={
           <Button asChild>
             <Link href="/courses/new">

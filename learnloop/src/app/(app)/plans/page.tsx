@@ -8,7 +8,7 @@ import { PlanList } from "@/features/plans/components/plan-list/plan-list";
 import { getPlans } from "@/features/plans/queries";
 
 export const metadata: Metadata = {
-  title: "Plans",
+  title: "প্ল্যান",
 };
 
 export default async function PlansPage() {
@@ -17,8 +17,8 @@ export default async function PlansPage() {
   return (
     <>
       <PageHeader
-        title="Plans"
-        description="Long-term goals that outlive any one chat: milestones, tasks and the reasons behind them."
+        title="আমার প্ল্যানগুলো"
+        description="লম্বা দৌড়ের লক্ষ্যগুলো, যা কোনো একটা চ্যাটে হারিয়ে যায় না: মাইলস্টোন, কাজ আর তার পেছনের কারণ।"
         actions={
           <Button asChild>
             <Link href="/plans/new">

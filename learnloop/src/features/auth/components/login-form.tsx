@@ -41,12 +41,12 @@ export function LoginForm() {
   return (
     <>
       <AuthFormHeader
-        title="Welcome back"
+        title="আবার দেখা হলো! 👋"
         description={
           <>
-            New here?{" "}
+            নতুন নাকি?{" "}
             <Link href="/signup" className="font-medium text-primary hover:underline">
-              Create an account
+              অ্যাকাউন্ট খোলো
             </Link>
           </>
         }
@@ -61,7 +61,7 @@ export function LoginForm() {
           <div className="flex items-center justify-between">
             <Label htmlFor="login-password">Password</Label>
             <Link href="/forgot-password" className="text-sm text-primary hover:underline">
-              Forgot password?
+              পাসওয়ার্ড ভুলে গেছ? 🤦
             </Link>
           </div>
           <PasswordInput

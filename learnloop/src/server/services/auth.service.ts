@@ -26,7 +26,7 @@ function isValidTimeZone(timeZone: string) {
 
 export async function signup(input: SignupInput) {
   const existing = await User.exists({ email: input.email });
-  if (existing) throw conflict("An account with this email already exists.");
+  if (existing) throw conflict("এই ইমেইল দিয়ে আগেই একটা অ্যাকাউন্ট আছে। লগ ইন করে দেখো তো?");
 
   const timezone =
     input.timezone && isValidTimeZone(input.timezone) ? input.timezone : "Asia/Dhaka";
@@ -45,7 +45,7 @@ export async function login(input: LoginInput) {
   const user = await User.findOne({ email: input.email });
   const isValid = user ? await verifyPassword(input.password, user.passwordHash) : false;
 
-  if (!user || !isValid) throw unauthorized("Email or password is wrong.");
+  if (!user || !isValid) throw unauthorized("ইমেইল বা পাসওয়ার্ড মিলছে না 🤔 আবার দেখো।");
 
   return { user, tokens: await createTokensFor(user) };
 }
@@ -70,7 +70,7 @@ export async function logoutEverywhere(user: UserDocument) {
 
 export async function changePassword(user: UserDocument, currentPassword: string, newPassword: string) {
   const isValid = await verifyPassword(currentPassword, user.passwordHash);
-  if (!isValid) throw badRequest("Your current password is wrong.");
+  if (!isValid) throw badRequest("এখনকার পাসওয়ার্ডটা ভুল হয়েছে।");
 
   user.passwordHash = await hashPassword(newPassword);
   user.tokenVersion += 1;
@@ -93,7 +93,7 @@ export async function requestPasswordReset(email: string) {
   await user.save();
 
   const resetUrl = `${getEnv().APP_URL}/reset-password?token=${token}`;
-  await sendEmail({ to: user.email, ...passwordResetEmail(user.name, resetUrl) });
+  await sendEmail(user, passwordResetEmail(user.name, resetUrl));
 }
 
 export async function resetPassword(token: string, newPassword: string) {
@@ -102,7 +102,7 @@ export async function resetPassword(token: string, newPassword: string) {
     "passwordReset.expiresAt": { $gt: new Date() },
   });
 
-  if (!user) throw badRequest("This reset link has expired. Ask for a new one.");
+  if (!user) throw badRequest("এই রিসেট লিংকের মেয়াদ শেষ ⌛ নতুন একটা চাও।");
 
   user.passwordHash = await hashPassword(newPassword);
   user.passwordReset = { tokenHash: null, expiresAt: null };

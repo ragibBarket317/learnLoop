@@ -51,8 +51,8 @@ function NotificationGroup({ items, onOpen }: NotificationGroupProps) {
     return (
       <EmptyState
         icon={BellOffIcon}
-        title="You're all caught up"
-        description="New reminders, deadlines and awards will show up here."
+        title="সব ক্লিয়ার! কিছুই বাকি নেই 😌"
+        description="নতুন রিমাইন্ডার, ডেডলাইন আর ট্রফির খবর এখানে আসবে।"
       />
     );
   }

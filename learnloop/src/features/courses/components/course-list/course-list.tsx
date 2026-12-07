@@ -39,11 +39,11 @@ export function CourseList({ courses }: CourseListProps) {
       {visibleCourses.length === 0 ? (
         <EmptyState
           icon={BookPlusIcon}
-          title="No courses here yet"
-          description="Add a course by pasting its outline. We'll split it into modules and lessons for you."
+          title="এখানে এখনো একটাও কোর্স নেই 🦗"
+          description="কোর্সের আউটলাইন পেস্ট করো, আমরা সেটাকে মডিউল আর লেসনে ভাগ করে দেব।"
           action={
             <Button asChild>
-              <Link href="/courses/new">Add a course</Link>
+              <Link href="/courses/new">Add course</Link>
             </Button>
           }
         />

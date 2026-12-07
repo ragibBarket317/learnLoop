@@ -11,11 +11,11 @@ export function PlanList({ plans }: { plans: Plan[] }) {
     return (
       <EmptyState
         icon={MapIcon}
-        title="No plans yet"
-        description="Save a roadmap here so it doesn't get lost in a long chat. Write it yourself, or ask Claude to save the plan you agreed on."
+        title="এখনো কোনো প্ল্যান নেই 🤷"
+        description="রোডম্যাপটা এখানে রাখো, যাতে লম্বা চ্যাটের ভিড়ে হারিয়ে না যায়। নিজে লেখো, অথবা Claude-কে বলো ঠিক করা প্ল্যানটা সেভ করে দিতে।"
         action={
           <Button asChild>
-            <Link href="/plans/new">Create a plan</Link>
+            <Link href="/plans/new">Create plan</Link>
           </Button>
         }
       />

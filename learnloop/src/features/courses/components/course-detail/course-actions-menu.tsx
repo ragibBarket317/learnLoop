@@ -36,7 +36,7 @@ export function CourseActionsMenu({ course }: CourseActionsMenuProps) {
   const isInProgress = course.status === "active" || isPaused;
 
   function togglePause() {
-    if (isPaused) changeStatus("active", "Course resumed");
+    if (isPaused) changeStatus("active", "আবার শুরু! ছুটি শেষ 💪");
     else changeStatus("paused");
   }
 
@@ -44,14 +44,14 @@ export function CourseActionsMenu({ course }: CourseActionsMenuProps) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="Course actions">
+          <Button variant="outline" size="icon" aria-label="Course options">
             <EllipsisIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => setOpenDialog("schedule")}>
             <CalendarRangeIcon />
-            Plan module deadlines
+            Set module deadlines
           </DropdownMenuItem>
           {isDraft && (
             <DropdownMenuItem onSelect={() => changeStatus("active")}>
@@ -62,7 +62,7 @@ export function CourseActionsMenu({ course }: CourseActionsMenuProps) {
           {isInProgress && (
             <DropdownMenuItem onSelect={togglePause}>
               {isPaused ? <PlayIcon /> : <PauseIcon />}
-              {isPaused ? "Resume course" : "Pause course"}
+              {isPaused ? "Resume" : "Pause"}
             </DropdownMenuItem>
           )}
           {isInProgress && (

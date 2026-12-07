@@ -32,7 +32,7 @@ export function BookFiles({ book }: { book: Book }) {
   async function handleAdd() {
     if (!file) return;
     if (!isPdf(file)) {
-      toast.error("Choose a PDF file.");
+      toast.error("PDF ফাইল দাও ভাই, ছবি-গান না 😅");
       return;
     }
 
@@ -41,7 +41,7 @@ export function BookFiles({ book }: { book: Book }) {
       const uploaded = await upload(file);
       const result = await addBookFile(book.id, uploaded);
       const added = result.book.totalPages - book.totalPages;
-      toast.success(`Added ${added} pages`, { description: `${result.book.title} now has ${result.book.totalPages} pages.` });
+      toast.success(`${added} পৃষ্ঠা যোগ হলো 📄`, { description: `${result.book.title}-এ এখন ${result.book.totalPages} পৃষ্ঠা।` });
       setOpen(false);
       setFile(null);
       router.refresh();
@@ -56,8 +56,8 @@ export function BookFiles({ book }: { book: Book }) {
     <section className="flex flex-col gap-3 rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="font-semibold">PDF parts</h2>
-          <p className="text-xs text-muted-foreground">Read in this order. Add the next part when it&apos;s ready.</p>
+          <h2 className="font-semibold">PDF-এর অংশগুলো</h2>
+          <p className="text-xs text-muted-foreground">এই সিরিয়ালে পড়ো। পরের অংশ রেডি হলে যোগ করে দিও।</p>
         </div>
         <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
           <PlusIcon />
@@ -70,9 +70,9 @@ export function BookFiles({ book }: { book: Book }) {
           <li key={item.id} className="flex items-center gap-3 py-2">
             <span className="w-5 shrink-0 text-xs text-muted-foreground tabular-nums">{index + 1}</span>
             <span className="flex flex-1 flex-col">
-              <span className="line-clamp-1">{item.originalName || `Part ${index + 1}`}</span>
+              <span className="line-clamp-1">{item.originalName || `অংশ ${index + 1}`}</span>
               <span className="text-xs text-muted-foreground">
-                Pages {item.startPage}–{item.startPage + item.pages - 1} · {formatBytes(item.bytes)}
+                পৃষ্ঠা {item.startPage}–{item.startPage + item.pages - 1} · {formatBytes(item.bytes)}
               </span>
             </span>
             <a
@@ -80,8 +80,8 @@ export function BookFiles({ book }: { book: Book }) {
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-foreground"
-              aria-label="Open the original PDF"
-              title="Open the original PDF (on a free Cloudinary account, needs PDF delivery turned on)"
+              aria-label="আসল PDF খোলো"
+              title="আসল PDF খোলো (ফ্রি Cloudinary অ্যাকাউন্টে PDF delivery চালু থাকতে হবে)"
             >
               <ExternalLinkIcon className="size-4" />
             </a>
@@ -92,8 +92,8 @@ export function BookFiles({ book }: { book: Book }) {
       <Dialog open={open} onOpenChange={(next) => !isSaving && setOpen(next)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add the next part</DialogTitle>
-            <DialogDescription>Its pages are added after page {book.totalPages}.</DialogDescription>
+            <DialogTitle>পরের অংশ যোগ করো</DialogTitle>
+            <DialogDescription>এর পৃষ্ঠাগুলো {book.totalPages} নম্বর পৃষ্ঠার পর থেকে বসবে।</DialogDescription>
           </DialogHeader>
           <PdfFileInput id="book-part" file={file} onChange={setFile} progress={progress} disabled={isSaving} />
           <DialogFooter>

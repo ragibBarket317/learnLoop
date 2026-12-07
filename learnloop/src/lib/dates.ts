@@ -44,21 +44,21 @@ export function daysUntil(dateKey: string) {
 }
 
 export function formatDate(dateKey: string) {
+  return parseDateKey(dateKey).toLocaleDateString("bn-BD", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
+// Badges stay English ("Due Dec 7"), while the rest of the UI shows Bangla dates.
+export function formatDateInEnglish(dateKey: string) {
   return parseDateKey(dateKey).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
   });
 }
 
-export function formatLongDate(date: Date) {
-  return date.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-export function formatRelativeDay(dateKey: string) {
+export function formatRelativeDayInEnglish(dateKey: string) {
   const days = daysUntil(dateKey);
 
   if (days === 0) return "today";
@@ -68,22 +68,40 @@ export function formatRelativeDay(dateKey: string) {
   return `${Math.abs(days)} days ago`;
 }
 
+export function formatLongDate(date: Date) {
+  return date.toLocaleDateString("bn-BD", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export function formatRelativeDay(dateKey: string) {
+  const days = daysUntil(dateKey);
+
+  if (days === 0) return "আজ";
+  if (days === 1) return "কাল";
+  if (days === -1) return "গতকাল";
+  if (days > 1) return `${days} দিন পর`;
+  return `${Math.abs(days)} দিন আগে`;
+}
+
 export function formatTimeAgo(isoDate: string) {
   const minutes = Math.round((Date.now() - new Date(isoDate).getTime()) / 60000);
 
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1) return "এইমাত্র";
+  if (minutes < 60) return `${minutes} মিনিট আগে`;
 
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return `${hours} ঘণ্টা আগে`;
 
-  return `${Math.round(hours / 24)}d ago`;
+  return `${Math.round(hours / 24)} দিন আগে`;
 }
 
 export function getGreeting(date = new Date()) {
   const hour = date.getHours();
 
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  return "Good evening";
+  if (hour < 12) return "শুভ সকাল";
+  if (hour < 17) return "শুভ দুপুর";
+  return "শুভ সন্ধ্যা";
 }

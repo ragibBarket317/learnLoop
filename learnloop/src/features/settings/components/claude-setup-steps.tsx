@@ -1,13 +1,13 @@
 export function ClaudeSetupSteps() {
   return (
     <ol className="mt-2 flex list-decimal flex-col gap-1.5 rounded-lg bg-muted/60 py-3 pr-3 pl-8 text-sm">
-      <li>In Claude, open Settings, then Connectors, and choose “Add custom connector”.</li>
-      <li>Paste the connector URL.</li>
+      <li>Claude-এ Settings, তারপর Connectors খোলো, আর “Add custom connector” বেছে নাও।</li>
+      <li>কানেক্টর URL টা পেস্ট করো।</li>
       <li>
-        Under Request headers, add <code>Authorization</code> with the value{" "}
-        <code>Bearer &lt;your token&gt;</code>.
+        Request headers-এ <code>Authorization</code> যোগ করো, ভ্যালু হবে{" "}
+        <code>Bearer &lt;তোমার টোকেন&gt;</code>।
       </li>
-      <li>Start a chat and say: “Teach me my next lesson.”</li>
+      <li>চ্যাট শুরু করে বলো: “আমার পরের লেসনটা পড়াও।”</li>
     </ol>
   );
 }

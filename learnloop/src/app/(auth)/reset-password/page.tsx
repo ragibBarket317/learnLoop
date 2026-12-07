@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ResetPasswordForm } from "@/features/auth/components/reset-password-form";
 
 export const metadata: Metadata = {
-  title: "Set a new password",
+  title: "নতুন পাসওয়ার্ড",
 };
 
 async function ResetPasswordContent({ searchParams }: PageProps<"/reset-password">) {

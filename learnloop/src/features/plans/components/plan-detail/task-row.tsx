@@ -24,7 +24,7 @@ export function TaskRow({ task, onStatusChange, onDelete }: TaskRowProps) {
         id={checkboxId}
         checked={isDone}
         onCheckedChange={() => onStatusChange(task.id, isDone ? "todo" : "done")}
-        aria-label={isDone ? "Mark as not done" : "Mark as done"}
+        aria-label={isDone ? "বাকি হিসেবে রাখো" : "Mark as done"}
       />
       <label
         htmlFor={checkboxId}
@@ -40,7 +40,7 @@ export function TaskRow({ task, onStatusChange, onDelete }: TaskRowProps) {
           type="button"
           onClick={() => onStatusChange(task.id, isDoing ? "todo" : "doing")}
           className={cn(!isDoing && "opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100")}
-          aria-label={isDoing ? "Stop working on this" : "Mark as in progress"}
+          aria-label={isDoing ? "Stop working on this" : "Start working on this"}
         >
           <Badge variant={isDoing ? "highlight" : "outline"}>{isDoing ? "Doing" : "Start"}</Badge>
         </button>

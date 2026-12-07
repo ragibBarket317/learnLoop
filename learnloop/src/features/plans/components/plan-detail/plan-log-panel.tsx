@@ -10,9 +10,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { getErrorMessage } from "@/lib/api-client";
 import { formatTimeAgo } from "@/lib/dates";
-import { LOG_LABELS } from "../../lib/describe-plan";
 import type { CreateLogInput } from "../../schemas";
 import type { PlanLog, PlanLogKind } from "../../types";
+
+const LOG_LABELS: Record<PlanLogKind, string> = {
+  decision: "Decision",
+  update: "Update",
+  checkin: "Check-in",
+  note: "Note",
+};
 
 const KIND_VARIANTS = {
   decision: "default",
@@ -58,17 +64,17 @@ export function PlanLogPanel({ logs, onAdd, onDelete }: PlanLogPanelProps) {
   return (
     <section className="flex flex-col gap-3 rounded-xl border bg-card p-5">
       <div>
-        <h2 className="font-semibold">Decisions and updates</h2>
-        <p className="text-xs text-muted-foreground">Why the plan changed. This is the plan&apos;s memory.</p>
+        <h2 className="font-semibold">সিদ্ধান্ত আর আপডেট</h2>
+        <p className="text-xs text-muted-foreground">প্ল্যান কেন বদলাল। এটাই প্ল্যানের স্মৃতি 🧠</p>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
         <Textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="Laid off from Codemen, joined e-Manager. Switching jobs is now the priority, so backend comes first."
+          placeholder="পুরনো চাকরি গেছে, নতুন জায়গায় জয়েন করেছি। এখন চাকরি বদলানোই আসল লক্ষ্য, তাই আগে ব্যাকএন্ড।"
           className="min-h-20 text-sm"
-          aria-label="Log entry"
+          aria-label="লগের লেখা"
         />
         <div className="flex gap-2">
           <Select value={kind} onValueChange={(value) => setKind(value as PlanLogKind)}>
@@ -84,7 +90,7 @@ export function PlanLogPanel({ logs, onAdd, onDelete }: PlanLogPanelProps) {
             </SelectContent>
           </Select>
           <Button type="submit" className="ml-auto" disabled={isSaving || !text.trim()}>
-            {isSaving ? "Saving" : "Add entry"}
+            {isSaving ? "Saving" : "Add to log"}
           </Button>
         </div>
       </form>

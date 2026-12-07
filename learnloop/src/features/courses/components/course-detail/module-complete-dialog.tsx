@@ -17,7 +17,7 @@ import { XP_REWARDS } from "@/features/habits/lib/level";
 import { toDateKey } from "@/lib/dates";
 
 type ModuleCompleteDialogProps = {
-  completedModule: { title: string; lessonsCount: number } | null;
+  completedModule: { title: string; lessonsCount: number; finishedOnTime: boolean } | null;
   courseTitle: string;
   onClose: () => void;
 };
@@ -28,14 +28,20 @@ export function ModuleCompleteDialog({
   onClose,
 }: ModuleCompleteDialogProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const finishedOnTime = completedModule?.finishedOnTime ?? false;
+  const xp = XP_REWARDS.module + (finishedOnTime ? XP_REWARDS.moduleOnTime : 0);
 
   return (
     <Dialog open={completedModule !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Module complete! +{XP_REWARDS.module} XP</DialogTitle>
+          <DialogTitle>
+            {finishedOnTime ? "ডেডলাইনকে হারিয়ে দিলে! 🏆" : "মডিউল খতম! 🎉"} +{xp} XP
+          </DialogTitle>
           <DialogDescription>
-            You finished every lesson in this module. Download the award to share it.
+            {finishedOnTime
+              ? `সময়মতো শেষ, তাই +${XP_REWARDS.moduleOnTime} বোনাস XP পকেটে। অ্যাওয়ার্ডটা ডাউনলোড করে সবাইকে দেখাও!`
+              : "এই মডিউলের সব লেসন শেষ। অ্যাওয়ার্ডটা ডাউনলোড করে একটু ভাব নাও 😎"}
           </DialogDescription>
         </DialogHeader>
 
@@ -56,7 +62,7 @@ export function ModuleCompleteDialog({
             fileName={`${completedModule?.title ?? "award"}.png`}
             variant="outline"
           />
-          <Button onClick={onClose}>Keep going</Button>
+          <Button onClick={onClose}>On to the next one</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -23,12 +23,12 @@ export function CourseDetailsFields({ value, onChange }: CourseDetailsFieldsProp
       <legend className="sr-only">Course details</legend>
 
       <div className="flex flex-col gap-2 sm:col-span-2">
-        <Label htmlFor="course-title">Course name</Label>
+        <Label htmlFor="course-title">Course title</Label>
         <Input
           id="course-title"
           value={value.title}
           onChange={(event) => updateField("title", event.target.value)}
-          placeholder="Database Engineering"
+          placeholder="ডাটাবেস ইঞ্জিনিয়ারিং"
           required
         />
       </div>
@@ -55,7 +55,7 @@ export function CourseDetailsFields({ value, onChange }: CourseDetailsFieldsProp
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="course-end">Finish by (optional)</Label>
+        <Label htmlFor="course-end">Target end date (optional)</Label>
         <Input
           id="course-end"
           type="date"

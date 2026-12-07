@@ -21,9 +21,9 @@ export function PdfFileInput({ id, file, onChange, progress, disabled }: PdfFile
         className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed bg-muted/30 px-6 py-8 text-center transition-colors hover:border-primary/50 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60"
       >
         <FileTextIcon className="size-6 text-muted-foreground" />
-        <span className="text-sm font-medium">{file ? file.name : "Choose a PDF"}</span>
+        <span className="text-sm font-medium">{file ? file.name : "একটা PDF বেছে নাও"}</span>
         <span className="text-xs text-muted-foreground">
-          {file ? formatBytes(file.size) : "It goes straight to your Cloudinary account."}
+          {file ? formatBytes(file.size) : "সোজা তোমার Cloudinary অ্যাকাউন্টে চলে যাবে।"}
         </span>
         <input
           id={id}
@@ -36,8 +36,8 @@ export function PdfFileInput({ id, file, onChange, progress, disabled }: PdfFile
       </label>
       {file && file.size > FREE_PLAN_LIMIT_BYTES && (
         <p className="text-xs text-warning">
-          This file is over 10 MB. Cloudinary&apos;s free plan may refuse it. Split the PDF into parts and
-          add them to the same book one by one.
+          ফাইলটা ১০ MB-র বেশি মোটা! Cloudinary-র ফ্রি প্ল্যান হয়তো নেবে না। PDF টা কয়েক ভাগ করে
+          একই বইয়ে একটা একটা করে যোগ করো।
         </p>
       )}
       {progress !== null && (

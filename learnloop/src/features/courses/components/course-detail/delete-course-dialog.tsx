@@ -32,7 +32,7 @@ export function DeleteCourseDialog({ course, open, onOpenChange }: DeleteCourseD
 
     try {
       await deleteCourse(course.id);
-      toast.success("Course deleted");
+      toast.success("কোর্স মুছে গেছে। বিদায়, বন্ধু 👋");
       router.push("/courses");
       router.refresh();
     } catch (error) {
@@ -45,10 +45,10 @@ export function DeleteCourseDialog({ course, open, onOpenChange }: DeleteCourseD
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete {course.title}?</DialogTitle>
+          <DialogTitle>{course.title} মুছে ফেলবে? 😱</DialogTitle>
           <DialogDescription>
-            All modules, lessons and notes of this course will be deleted. Your XP, streak and
-            awards stay. This can&apos;t be undone.
+            এই কোর্সের সব মডিউল, লেসন আর নোট মুছে যাবে। তোমার XP, স্ট্রিক আর ট্রফি থেকে যাবে।
+            একবার মুছলে আর ফেরত আনা যাবে না।
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -56,7 +56,7 @@ export function DeleteCourseDialog({ course, open, onOpenChange }: DeleteCourseD
             Cancel
           </Button>
           <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
-            {isDeleting ? "Deleting" : "Delete course"}
+            {isDeleting ? "Deleting" : "Yes, delete"}
           </Button>
         </DialogFooter>
       </DialogContent>

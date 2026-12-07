@@ -37,9 +37,9 @@ export function AddTaskInput({ onAdd }: AddTaskInputProps) {
       <Input
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="Add a task"
+        placeholder="একটা কাজ যোগ করো"
         className="h-8 text-sm"
-        aria-label="New task"
+        aria-label="নতুন কাজ"
       />
       <Button type="submit" size="sm" variant="outline" disabled={isSaving || !value.trim()}>
         <PlusIcon />

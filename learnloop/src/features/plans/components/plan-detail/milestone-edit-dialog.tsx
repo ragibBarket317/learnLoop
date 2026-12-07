@@ -54,12 +54,12 @@ export function MilestoneEditDialog({ milestone, open, onOpenChange, onSave }: M
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit milestone</DialogTitle>
-          <DialogDescription>The gate is what must be true before you move on.</DialogDescription>
+          <DialogTitle>মাইলস্টোন এডিট করো</DialogTitle>
+          <DialogDescription>শর্ত মানে, সামনে এগোনোর আগে যেটা অবশ্যই হতে হবে।</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="milestone-title">Title</Label>
+            <Label htmlFor="milestone-title">Name</Label>
             <Input id="milestone-title" value={title} onChange={(event) => setTitle(event.target.value)} />
           </div>
           <div className="flex flex-col gap-2">
@@ -68,11 +68,11 @@ export function MilestoneEditDialog({ milestone, open, onOpenChange, onSave }: M
               id="milestone-gate"
               value={gate}
               onChange={(event) => setGate(event.target.value)}
-              placeholder="ERP schema and 10 report queries written without help"
+              placeholder="কারো সাহায্য ছাড়া ERP স্কিমা আর ১০টা রিপোর্ট কোয়েরি লিখতে পারা"
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="milestone-date">Due date</Label>
+            <Label htmlFor="milestone-date">Deadline</Label>
             <Input
               id="milestone-date"
               type="date"

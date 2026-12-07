@@ -11,6 +11,6 @@ export function assertCronRequest(request: NextRequest) {
   const header = request.headers.get("authorization");
 
   if (!CRON_SECRET || header !== `Bearer ${CRON_SECRET}`) {
-    throw unauthorized("Not allowed.");
+    throw unauthorized("অনুমতি নেই।");
   }
 }

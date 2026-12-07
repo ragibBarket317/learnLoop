@@ -31,7 +31,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
     try {
       await resetPassword(token, password);
-      toast.success("Password changed. Log in with your new password.");
+      toast.success("পাসওয়ার্ড বদলে গেছে! এবার নতুনটা দিয়ে লগ ইন করো, আর ভুলো না কিন্তু 😉");
       router.push("/login");
     } catch (resetError) {
       setError(getErrorMessage(resetError));
@@ -42,10 +42,10 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   if (!token) {
     return (
       <AuthFormHeader
-        title="This link is not valid"
+        title="এই লিংকটা আর কাজ করে না 😕"
         description={
           <Link href="/forgot-password" className="text-primary hover:underline">
-            Ask for a new reset link
+            নতুন রিসেট লিংক চাও
           </Link>
         }
       />
@@ -54,7 +54,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
   return (
     <>
-      <AuthFormHeader title="Set a new password" description="Use at least 8 characters." />
+      <AuthFormHeader title="নতুন পাসওয়ার্ড দাও" description="কমপক্ষে ৮ অক্ষর, আর এবার মনে রাখার মতো কিছু 🧠" />
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <FormError message={error} />
         <div className="flex flex-col gap-2">

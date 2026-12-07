@@ -23,11 +23,11 @@ export function ClaudeConnectionForm({ connectorUrl, isConnected }: ClaudeConnec
     await save(async () => {
       const { token } = await createClaudeToken();
       setNewToken(token);
-    }, "Token created. Copy it now, it won't be shown again.");
+    }, "টোকেন তৈরি! এখনই কপি করে নাও, আর কিন্তু দেখাবে না 🙈");
   }
 
   async function handleDisconnect() {
-    const done = await save(() => disconnectClaude(), "Claude disconnected");
+    const done = await save(() => disconnectClaude(), "Claude-এর সাথে সম্পর্ক ছিন্ন 💔");
     if (done) setNewToken(null);
   }
 
@@ -35,7 +35,7 @@ export function ClaudeConnectionForm({ connectorUrl, isConnected }: ClaudeConnec
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          Claude can open your next lesson, teach it and mark it done for you.
+          Claude তোমার পরের লেসন খুলবে, পড়াবে, আর শেষ হলে টিকও দিয়ে দেবে।
         </p>
         <Badge variant={isConnected ? "success" : "secondary"}>
           {isConnected ? "Connected" : "Not connected"}

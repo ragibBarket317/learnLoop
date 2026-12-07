@@ -9,14 +9,14 @@ export function PlanOutlinePreview({ milestones }: { milestones: MilestoneInput[
   return (
     <aside className="flex flex-col gap-3 rounded-xl border bg-card p-5 lg:sticky lg:top-6 lg:self-start">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-semibold">Preview</h2>
+        <h2 className="font-semibold">প্রিভিউ</h2>
         <span className="text-sm text-muted-foreground">
-          {milestones.length} milestones · {taskCount} tasks
+          {milestones.length}টা মাইলস্টোন · {taskCount}টা কাজ
         </span>
       </div>
 
       {milestones.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Your milestones will show here as you type.</p>
+        <p className="text-sm text-muted-foreground">লিখতে থাকো, মাইলস্টোনগুলো এখানে ভেসে উঠবে ✨</p>
       ) : (
         <ol className="flex max-h-[32rem] flex-col gap-4 overflow-y-auto pr-1">
           {milestones.map((milestone, index) => (
@@ -39,7 +39,7 @@ export function PlanOutlinePreview({ milestones }: { milestones: MilestoneInput[
               )}
               {milestone.gate && (
                 <p className="ml-6 text-xs text-muted-foreground">
-                  <span className="font-medium text-foreground">Gate:</span> {milestone.gate}
+                  <span className="font-medium text-foreground">পার হওয়ার শর্ত:</span> {milestone.gate}
                 </p>
               )}
             </li>

@@ -16,7 +16,7 @@ export function BookCard({ book }: { book: Book }) {
       <div className="flex items-start justify-between gap-3">
         <Link href={`/books/${book.id}`} className="group flex flex-col gap-1">
           <h2 className="text-lg font-semibold group-hover:text-primary">{book.title}</h2>
-          {book.author && <p className="text-sm text-muted-foreground">by {book.author}</p>}
+          {book.author && <p className="text-sm text-muted-foreground">লেখক: {book.author}</p>}
         </Link>
         <BookStatusBadge status={book.status} />
       </div>
@@ -24,11 +24,11 @@ export function BookCard({ book }: { book: Book }) {
       <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <BookOpenTextIcon className="size-4" />
-          {progress.pagesRead}/{book.totalPages} pages
+          {progress.pagesRead}/{book.totalPages} পৃষ্ঠা
         </span>
         <span className="flex items-center gap-1.5">
           <LayersIcon className="size-4" />
-          {progress.sectionsDone}/{progress.sectionsTotal} sections
+          {progress.sectionsDone}/{progress.sectionsTotal} সেকশন
         </span>
       </div>
 
@@ -36,7 +36,7 @@ export function BookCard({ book }: { book: Book }) {
         <div className="flex flex-col gap-2">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">
-              {isFinished ? "Finished" : `Section ${getSectionNumber(book, book.currentPage)}, page ${book.currentPage}`}
+              {isFinished ? "শেষ! 🎉" : `সেকশন ${getSectionNumber(book, book.currentPage)}, পৃষ্ঠা ${book.currentPage}`}
             </span>
             <span className="font-medium">{progress.percent}%</span>
           </div>

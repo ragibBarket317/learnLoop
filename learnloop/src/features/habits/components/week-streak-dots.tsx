@@ -10,7 +10,7 @@ type WeekStreakDotsProps = {
 };
 
 function getDayLabel(dateKey: string) {
-  return parseDateKey(dateKey).toLocaleDateString("en-US", { weekday: "narrow" });
+  return parseDateKey(dateKey).toLocaleDateString("bn-BD", { weekday: "narrow" });
 }
 
 export function WeekStreakDots({ days, dailyGoal }: WeekStreakDotsProps) {
@@ -28,7 +28,7 @@ export function WeekStreakDots({ days, dailyGoal }: WeekStreakDotsProps) {
                 started && "border-solid border-primary/40 bg-primary/10",
                 goalMet && "border-primary bg-primary text-primary-foreground",
               )}
-              title={`${day.lessonsDone} lessons`}
+              title={`${day.lessonsDone}টা লেসন`}
             >
               {goalMet && <CheckIcon className="size-4" strokeWidth={3} />}
             </span>

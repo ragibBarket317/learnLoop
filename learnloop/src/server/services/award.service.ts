@@ -1,13 +1,14 @@
 import "server-only";
 
-import { BADGES, type BadgeStats } from "@/features/awards/lib/badge-definitions";
+import { BADGES, isBadgeEarned, type BadgeStats } from "@/features/awards/lib/badge-definitions";
+import { pickNextBadge } from "@/features/awards/lib/next-badge";
 import type { Award as AwardDto, Badge } from "@/features/awards/types";
 import type { Types } from "mongoose";
 
 import { getDateKeyInTimeZone } from "@/lib/dates";
 import { Award, type AwardDocument, type AwardFields } from "../models/award.model";
 import type { CourseDocument } from "../models/course.model";
-import type { CourseModuleDocument } from "../models/course-module.model";
+import { CourseModule, type CourseModuleDocument } from "../models/course-module.model";
 import { Lesson } from "../models/lesson.model";
 import type { UserDocument } from "../models/user.model";
 import { createNotification } from "./notification.service";
@@ -77,8 +78,8 @@ export async function giveModuleAward(
   if (isNew) {
     await createNotification(user, {
       type: "award",
-      title: "Module complete",
-      body: `You finished "${courseModule.title}" in ${course.title}.`,
+      title: "মডিউল খতম! 🏆",
+      body: `${course.title} কোর্সের "${courseModule.title}" শেষ করে ফেলেছ।`,
       href: "/awards",
       dedupeKey: `award:module:${courseModule.id}`,
     });
@@ -101,8 +102,8 @@ export async function giveCourseAward(user: UserDocument, course: CourseDocument
   if (isNew) {
     await createNotification(user, {
       type: "award",
-      title: "Course complete",
-      body: `You finished every lesson in ${course.title}.`,
+      title: "পুরো কোর্স শেষ! 🎓",
+      body: `${course.title}-এর সব লেসন শেষ। তুমি তো লিজেন্ড!`,
       href: "/awards",
       dedupeKey: `award:course:${course.id}`,
     });
@@ -114,13 +115,27 @@ export async function removeAward(user: UserDocument, type: "module" | "course",
 }
 
 async function getBadgeStats(user: UserDocument): Promise<BadgeStats> {
-  const [lessonsDone, modulesDone, coursesDone] = await Promise.all([
+  const [lessonsDone, modulesDone, modulesOnTime, coursesDone] = await Promise.all([
     Lesson.countDocuments({ userId: user._id, status: "done" }),
     Award.countDocuments({ userId: user._id, type: "module" }),
+    CourseModule.countDocuments({ userId: user._id, finishedOnTime: true, completedAt: { $ne: null } }),
     Award.countDocuments({ userId: user._id, type: "course" }),
   ]);
 
-  return { lessonsDone, modulesDone, coursesDone, longestStreak: user.streak.longest };
+  return { lessonsDone, modulesDone, modulesOnTime, coursesDone, longestStreak: user.streak.longest };
+}
+
+/** The badge the user is closest to earning, or null when they have them all. */
+export async function getNextBadge(user: UserDocument) {
+  const [stats, earned] = await Promise.all([
+    getBadgeStats(user),
+    Award.find({ userId: user._id, type: "badge" }).select("key"),
+  ]);
+
+  return pickNextBadge(
+    stats,
+    earned.map((award) => award.key),
+  );
 }
 
 /** Gives every badge the user has earned but doesn't have yet. Returns the new ones. */
@@ -129,7 +144,7 @@ export async function checkBadges(user: UserDocument) {
   const newBadges: string[] = [];
 
   for (const badge of BADGES) {
-    if (!badge.isEarned(stats)) continue;
+    if (!isBadgeEarned(badge, stats)) continue;
 
     const isNew = await saveAward(user, { type: "badge", key: badge.key, title: badge.title });
     if (!isNew) continue;
@@ -137,7 +152,7 @@ export async function checkBadges(user: UserDocument) {
     newBadges.push(badge.title);
     await createNotification(user, {
       type: "award",
-      title: `New badge: ${badge.title}`,
+      title: `নতুন ব্যাজ: ${badge.title} 🏅`,
       body: badge.description,
       href: "/awards",
       dedupeKey: `badge:${badge.key}`,

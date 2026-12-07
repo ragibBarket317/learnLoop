@@ -4,15 +4,15 @@ import { PageHeader } from "@/components/shared/page-header";
 import { CourseImportForm } from "@/features/courses/components/course-import/course-import-form";
 
 export const metadata: Metadata = {
-  title: "Add course",
+  title: "কোর্স যোগ করো",
 };
 
 export default function NewCoursePage() {
   return (
     <>
       <PageHeader
-        title="Add a course"
-        description="Paste the outline once. You'll tick lessons off one by one."
+        title="নতুন কোর্স যোগ করো 📚"
+        description="আউটলাইনটা একবার পেস্ট করো, তারপর একটা একটা করে লেসনে টিক দিতে থাকো।"
       />
       <CourseImportForm />
     </>

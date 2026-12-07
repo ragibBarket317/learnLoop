@@ -1,10 +1,10 @@
 import { CheckIcon } from "lucide-react";
 
 const sampleLessons = [
-  { title: "What is a database", done: true },
-  { title: "What is a DBMS", done: true },
-  { title: "ACID properties", done: true },
-  { title: "Data models", done: false },
+  { title: "ডাটাবেস কী জিনিস", done: true },
+  { title: "DBMS কী জিনিস", done: true },
+  { title: "ACID প্রপার্টি", done: true },
+  { title: "ডাটা মডেল", done: false },
 ];
 
 export function AuthBrandPanel() {
@@ -14,9 +14,9 @@ export function AuthBrandPanel() {
 
       <div className="flex max-w-md flex-col gap-8">
         <h2 className="text-5xl leading-[1.1] font-extrabold">
-          One lesson a day.
+          দিনে একটা লেসন।
           <br />
-          <span className="highlighter">Every day.</span>
+          <span className="highlighter">প্রতিদিন। নো অজুহাত।</span>
         </h2>
         <ul className="flex flex-col gap-3 rounded-xl border bg-background/80 p-5">
           {sampleLessons.map((lesson) => (
@@ -37,7 +37,7 @@ export function AuthBrandPanel() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Paste a course outline, tick off lessons and keep your streak alive.
+        কোর্সের আউটলাইন পেস্ট করো, লেসনে টিক দাও, আর স্ট্রিকের আগুন জ্বালিয়ে রাখো 🔥
       </p>
     </div>
   );

@@ -11,11 +11,11 @@ export function BookList({ books }: { books: Book[] }) {
     return (
       <EmptyState
         icon={LibraryIcon}
-        title="No books yet"
-        description="Add a PDF and read it here. It's split into sections of 10 pages, and your place is saved as you read."
+        title="বইয়ের তাক এখনো ফাঁকা 📚"
+        description="একটা PDF যোগ করো আর এখানেই পড়ো। ১০ পৃষ্ঠার সেকশনে ভাগ হয়ে যাবে, আর কোথায় ছিলে সেটা আমরা মনে রাখব।"
         action={
           <Button asChild>
-            <Link href="/books/new">Add a book</Link>
+            <Link href="/books/new">Add book</Link>
           </Button>
         }
       />

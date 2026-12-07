@@ -12,7 +12,7 @@ export function SectionGrid({ book }: { book: Book }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">Sections</h2>
+      <h2 className="text-lg font-semibold">সেকশনগুলো</h2>
       <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {sections.map((section) => {
           const isCurrent = section.number === currentSection && book.status !== "finished";
@@ -27,9 +27,9 @@ export function SectionGrid({ book }: { book: Book }) {
                 )}
               >
                 <span className="flex flex-col">
-                  <span className="font-medium">Section {section.number}</span>
+                  <span className="font-medium">সেকশন {section.number}</span>
                   <span className="text-xs text-muted-foreground">
-                    Pages {section.startPage}–{section.endPage}
+                    পৃষ্ঠা {section.startPage}–{section.endPage}
                   </span>
                 </span>
                 {section.done && <CheckIcon className="size-4 shrink-0 text-success" />}

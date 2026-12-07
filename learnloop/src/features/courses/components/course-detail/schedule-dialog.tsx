@@ -37,7 +37,7 @@ export function ScheduleDialog({ course, open, onOpenChange }: ScheduleDialogPro
     try {
       await updateCourse(course.id, { targetEndDate: finishDate });
       await autoScheduleCourse(course.id);
-      toast.success("Module deadlines planned");
+      toast.success("মডিউলের ডেডলাইন সেট! এবার রেস শুরু 🏁");
       onOpenChange(false);
       router.refresh();
     } catch (error) {
@@ -52,10 +52,10 @@ export function ScheduleDialog({ course, open, onOpenChange }: ScheduleDialogPro
       <DialogContent>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <DialogHeader>
-            <DialogTitle>Plan module deadlines</DialogTitle>
+            <DialogTitle>মডিউলের ডেডলাইন ঠিক করো ⏰</DialogTitle>
             <DialogDescription>
-              Pick when you want to finish. Every unfinished module gets a deadline, and bigger
-              modules get more days.
+              কবে শেষ করতে চাও বলো। বাকি থাকা প্রতিটা মডিউল একটা করে ডেডলাইন পাবে, আর বড়
+              মডিউল একটু বেশি দিন পাবে।
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-2">
@@ -73,7 +73,7 @@ export function ScheduleDialog({ course, open, onOpenChange }: ScheduleDialogPro
               Cancel
             </Button>
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? "Planning" : "Plan deadlines"}
+              {isSaving ? "Planning" : "Set deadlines"}
             </Button>
           </DialogFooter>
         </form>

@@ -1,6 +1,6 @@
 import { api } from "@/lib/api-client";
 import type { User } from "@/features/user/types";
-import type { CloudinaryCredentialsInput, UpdateProfileInput } from "./schemas";
+import type { CloudinaryCredentialsInput, ResendSettingsInput, UpdateProfileInput } from "./schemas";
 
 export function updateProfile(input: UpdateProfileInput) {
   return api<{ user: User }>("/me", { method: "PATCH", body: input });
@@ -32,4 +32,16 @@ export function removeCloudinary() {
 
 export function logoutEverywhere() {
   return api("/auth/logout-all", { method: "POST" });
+}
+
+export function saveResendSettings(input: ResendSettingsInput) {
+  return api("/me/email", { method: "POST", body: input });
+}
+
+export function sendTestEmail() {
+  return api("/me/email/test", { method: "POST" });
+}
+
+export function removeResendSettings() {
+  return api("/me/email", { method: "DELETE" });
 }

@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-const email = z.email("Enter a valid email address.").trim().toLowerCase();
-const password = z.string().min(8, "Password must be at least 8 characters.").max(100);
+const email = z.email("ঠিকঠাক একটা ইমেইল দাও তো।").trim().toLowerCase();
+const password = z.string().min(8, "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।").max(100);
 
 export const signupSchema = z.object({
-  name: z.string().trim().min(1, "Enter your name.").max(80),
+  name: z.string().trim().min(1, "নামটা তো দাও!").max(80),
   email,
   password,
   timezone: z.string().optional(),
@@ -12,7 +12,7 @@ export const signupSchema = z.object({
 
 export const loginSchema = z.object({
   email,
-  password: z.string().min(1, "Enter your password."),
+  password: z.string().min(1, "পাসওয়ার্ড ছাড়া ঢোকা যাবে না 🔐"),
 });
 
 export const forgotPasswordSchema = z.object({
@@ -20,12 +20,12 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-  token: z.string().min(1, "This reset link is not valid."),
+  token: z.string().min(1, "এই রিসেট লিংকটা ঠিক নেই।"),
   password,
 });
 
 export const changePasswordSchema = z.object({
-  currentPassword: z.string().min(1, "Enter your current password."),
+  currentPassword: z.string().min(1, "এখনকার পাসওয়ার্ডটা দাও।"),
   newPassword: password,
 });
 

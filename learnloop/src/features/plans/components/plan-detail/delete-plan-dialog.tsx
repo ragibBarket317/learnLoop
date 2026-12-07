@@ -32,7 +32,7 @@ export function DeletePlanDialog({ plan, open, onOpenChange }: DeletePlanDialogP
 
     try {
       await deletePlan(plan.id);
-      toast.success("Plan deleted");
+      toast.success("প্ল্যান মুছে গেছে 🗑️");
       router.push("/plans");
       router.refresh();
     } catch (error) {
@@ -45,10 +45,10 @@ export function DeletePlanDialog({ plan, open, onOpenChange }: DeletePlanDialogP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete {plan.title}?</DialogTitle>
+          <DialogTitle>{plan.title} মুছে ফেলবে? 😱</DialogTitle>
           <DialogDescription>
-            All milestones, tasks and log entries of this plan will be deleted. Archive it instead if you
-            may want it later. This can&apos;t be undone.
+            এই প্ল্যানের সব মাইলস্টোন, কাজ আর লগ মুছে যাবে। পরে লাগতে পারে মনে হলে বরং
+            আলমারিতে তুলে রাখো। একবার মুছলে আর ফেরত আসবে না।
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -56,7 +56,7 @@ export function DeletePlanDialog({ plan, open, onOpenChange }: DeletePlanDialogP
             Cancel
           </Button>
           <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
-            {isDeleting ? "Deleting" : "Delete plan"}
+            {isDeleting ? "Deleting" : "Yes, delete"}
           </Button>
         </DialogFooter>
       </DialogContent>

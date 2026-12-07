@@ -48,11 +48,12 @@ export async function getActivity(user: UserDocument, days: number): Promise<Dai
     date: { $gte: firstDay, $lte: today },
   });
 
-  const lessonsByDate = new Map(saved.map((day) => [day.date, day.lessonsDone]));
+  const savedByDate = new Map(saved.map((day) => [day.date, day]));
 
   return Array.from({ length: days }, (_, index) => {
     const date = addDays(firstDay, index);
-    return { date, lessonsDone: lessonsByDate.get(date) ?? 0 };
+    const day = savedByDate.get(date);
+    return { date, lessonsDone: day?.lessonsDone ?? 0, pagesRead: day?.pagesRead ?? 0 };
   });
 }
 

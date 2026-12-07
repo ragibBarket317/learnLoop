@@ -28,19 +28,19 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <FlagIcon className="size-4" />
-          {progress.milestonesDone}/{progress.milestonesTotal} milestones
+          {progress.milestonesDone}/{progress.milestonesTotal} মাইলস্টোন
         </span>
         <span className="flex items-center gap-1.5">
           <ListChecksIcon className="size-4" />
-          {progress.tasksDone}/{progress.tasksTotal} tasks
+          {progress.tasksDone}/{progress.tasksTotal} কাজ
         </span>
-        {plan.targetDate && <span>Target {formatDate(plan.targetDate)}</span>}
+        {plan.targetDate && <span>টার্গেট {formatDate(plan.targetDate)}</span>}
       </div>
 
       <div className="mt-auto flex flex-col gap-2">
         <div className="flex items-center justify-between text-sm">
           <span className="line-clamp-1 text-muted-foreground">
-            {current ? `Now: ${current.title}` : "Every milestone done"}
+            {current ? `এখন: ${current.title}` : "সব মাইলস্টোন খতম! 🎉"}
           </span>
           <span className="shrink-0 pl-3 font-medium">{progress.percent}%</span>
         </div>

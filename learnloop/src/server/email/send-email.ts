@@ -3,40 +3,57 @@ import "server-only";
 import { Resend } from "resend";
 
 import { getEnv } from "../config/env";
+import { decryptSecret } from "../crypto/secret-box";
+import type { UserDocument } from "../models/user.model";
 
-type EmailMessage = {
-  to: string;
+type EmailContent = {
   subject: string;
   html: string;
 };
 
-let resend: Resend | null = null;
+type Sender = {
+  apiKey: string;
+  from: string;
+};
 
-function getResend(apiKey: string) {
-  resend ??= new Resend(apiKey);
-  return resend;
+export type SendEmailResult = { ok: true } | { ok: false; error: string };
+
+/** The Resend key the user saved in Settings wins. Without one, the app's RESEND_API_KEY is used. */
+function getSender(user: UserDocument): Sender | null {
+  const env = getEnv();
+  const storedKey = user.resend?.apiKeyEncrypted;
+  const userApiKey = storedKey ? decryptSecret(storedKey) : null;
+
+  if (userApiKey) {
+    return { apiKey: userApiKey, from: user.resend?.from || env.EMAIL_FROM };
+  }
+  if (env.RESEND_API_KEY) {
+    return { apiKey: env.RESEND_API_KEY, from: env.EMAIL_FROM };
+  }
+  return null;
 }
 
-/** Sends an email with Resend. Without RESEND_API_KEY (local development) it only logs the email. */
-export async function sendEmail({ to, subject, html }: EmailMessage) {
-  const { RESEND_API_KEY, EMAIL_FROM } = getEnv();
+/** Sends an email to the user. With no Resend key at all (local development) it only logs the email. */
+export async function sendEmail(user: UserDocument, { subject, html }: EmailContent): Promise<SendEmailResult> {
+  const sender = getSender(user);
 
-  if (!RESEND_API_KEY) {
-    console.info(`[email] To: ${to} | ${subject}\n${html}`);
-    return true;
+  if (!sender) {
+    console.info(`[email] To: ${user.email} | ${subject}\n${html}`);
+    return { ok: true };
   }
 
-  const { error } = await getResend(RESEND_API_KEY).emails.send({
-    from: EMAIL_FROM,
-    to,
+  const resend = new Resend(sender.apiKey);
+  const { error } = await resend.emails.send({
+    from: sender.from,
+    to: user.email,
     subject,
     html,
   });
 
   if (error) {
     console.error("[email] Failed to send", error);
-    return false;
+    return { ok: false, error: error.message };
   }
 
-  return true;
+  return { ok: true };
 }

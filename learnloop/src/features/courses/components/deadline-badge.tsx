@@ -1,7 +1,7 @@
 import { CalendarIcon, CheckIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { daysUntil, formatDate, formatRelativeDay } from "@/lib/dates";
+import { daysUntil, formatDateInEnglish, formatRelativeDayInEnglish } from "@/lib/dates";
 import type { DeadlineState } from "../types";
 
 type DeadlineBadgeProps = {
@@ -36,7 +36,7 @@ export function DeadlineBadge({ state, targetDate }: DeadlineBadgeProps) {
     return (
       <Badge variant="warning">
         <CalendarIcon />
-        Due {formatRelativeDay(targetDate)}
+        Due {formatRelativeDayInEnglish(targetDate)}
       </Badge>
     );
   }
@@ -44,7 +44,7 @@ export function DeadlineBadge({ state, targetDate }: DeadlineBadgeProps) {
   return (
     <Badge variant="secondary">
       <CalendarIcon />
-      Due {formatDate(targetDate)}
+      Due {formatDateInEnglish(targetDate)}
     </Badge>
   );
 }

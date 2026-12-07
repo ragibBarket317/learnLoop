@@ -19,14 +19,14 @@ export function DailyGoalForm({ dailyGoal }: DailyGoalFormProps) {
   function handleSave() {
     save(
       () => updateProfile({ dailyGoal: goal }),
-      `Daily goal set to ${goal} ${goal === 1 ? "lesson" : "lessons"}`,
+      `দৈনিক টার্গেট এখন ${goal}টা লেসন। চলো দেখি পারো কিনা 😏`,
     );
   }
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm font-medium" id="daily-goal-label">
-        Lessons per day
+        দিনে কয়টা লেসন
       </p>
       <div role="radiogroup" aria-labelledby="daily-goal-label" className="flex flex-wrap gap-2">
         {DAILY_GOAL_OPTIONS.map((option) => (
@@ -48,7 +48,7 @@ export function DailyGoalForm({ dailyGoal }: DailyGoalFormProps) {
         ))}
       </div>
       <p className="text-sm text-muted-foreground">
-        Your streak grows on days you reach this goal. Start small, you can raise it later.
+        যেদিন টার্গেট পূরণ হবে, স্ট্রিক বাড়বে। ছোট দিয়ে শুরু করো, পরে বাড়ানো যাবে।
       </p>
       <Button onClick={handleSave} className="self-end" disabled={isSaving}>
         {isSaving ? "Saving" : "Save goal"}

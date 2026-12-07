@@ -29,7 +29,7 @@ export function ProfileForm(props: ProfileFormProps) {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    save(() => updateProfile({ name, email, timezone }), "Profile saved");
+    save(() => updateProfile({ name, email, timezone }), "প্রোফাইল সেভ হলো ✅");
   }
 
   return (

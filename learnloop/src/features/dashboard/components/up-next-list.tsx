@@ -9,7 +9,7 @@ export function UpNextList({ lessons }: UpNextListProps) {
 
   return (
     <div className="border-t pt-4">
-      <p className="mb-2 text-sm font-medium text-muted-foreground">Up next</p>
+      <p className="mb-2 text-sm font-medium text-muted-foreground">এরপর আসছে</p>
       <ol className="flex flex-col gap-2">
         {lessons.map((lesson) => (
           <li key={lesson.id} className="flex items-center gap-3 text-sm">

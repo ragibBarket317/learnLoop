@@ -100,7 +100,7 @@ export async function deleteCourse(user: UserDocument, courseId: string) {
 /** Sets a target date on every unfinished module, from today until the course end date. */
 export async function autoScheduleCourse(user: UserDocument, courseId: string) {
   const course = await findOwned(Course, courseId, user._id, "Course");
-  if (!course.targetEndDate) throw badRequest("Set a finish date for the course first.");
+  if (!course.targetEndDate) throw badRequest("আগে কোর্স শেষ করার তারিখ ঠিক করো।");
 
   const modules = await CourseModule.find({ courseId: course._id, completedAt: null }).sort({
     order: 1,

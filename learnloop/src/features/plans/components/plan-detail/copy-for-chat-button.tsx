@@ -19,16 +19,16 @@ export function CopyForChatButton({ plan, today }: CopyForChatButtonProps) {
 
     try {
       await navigator.clipboard.writeText(text);
-      toast.success("Plan copied", { description: "Paste it at the start of a new chat." });
+      toast.success("প্ল্যান কপি হলো 📋", { description: "নতুন চ্যাটের শুরুতে পেস্ট করে দাও।" });
     } catch {
-      toast.error("Couldn't copy. Your browser blocked the clipboard.");
+      toast.error("কপি হলো না। ব্রাউজার ক্লিপবোর্ড আটকে দিয়েছে 😤");
     }
   }
 
   return (
     <Button variant="outline" onClick={handleCopy}>
       <ClipboardCopyIcon />
-      Copy for new chat
+      Copy for a new chat
     </Button>
   );
 }

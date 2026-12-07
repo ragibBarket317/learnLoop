@@ -12,16 +12,16 @@ export function OutlinePreview({ modules }: OutlinePreviewProps) {
   return (
     <aside className="flex h-fit flex-col gap-4 rounded-xl border bg-card p-5 lg:sticky lg:top-24">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">Preview</h2>
+        <h2 className="font-semibold">প্রিভিউ</h2>
         <p className="text-sm text-muted-foreground">
-          {modules.length} modules, {lessonCount} lessons
+          {modules.length}টা মডিউল, {lessonCount}টা লেসন
         </p>
       </div>
 
       {modules.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-muted-foreground">
           <ListTreeIcon className="size-6" />
-          Your modules and lessons will show up here as you paste.
+          পেস্ট করলেই মডিউল আর লেসনগুলো এখানে হাজির হবে ✨
         </div>
       ) : (
         <ol className="flex max-h-[32rem] flex-col gap-4 overflow-y-auto pr-1">

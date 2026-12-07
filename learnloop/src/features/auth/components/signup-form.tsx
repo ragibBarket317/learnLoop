@@ -43,12 +43,12 @@ export function SignupForm() {
   return (
     <>
       <AuthFormHeader
-        title="Start your learning streak"
+        title="শেখার স্ট্রিক শুরু হোক আজই 🚀"
         description={
           <>
-            Already have an account?{" "}
+            আগেই অ্যাকাউন্ট আছে?{" "}
             <Link href="/login" className="font-medium text-primary hover:underline">
-              Log in
+              লগ ইন করো
             </Link>
           </>
         }
@@ -72,7 +72,7 @@ export function SignupForm() {
             minLength={8}
             required
           />
-          <p className="text-xs text-muted-foreground">At least 8 characters.</p>
+          <p className="text-xs text-muted-foreground">কমপক্ষে ৮ অক্ষর। “12345678” দিলে কিন্তু রাগ করব 😤</p>
         </div>
         <Button type="submit" size="lg" className="mt-2" disabled={isSubmitting}>
           {isSubmitting ? "Creating account" : "Create account"}

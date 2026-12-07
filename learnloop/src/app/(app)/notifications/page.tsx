@@ -5,7 +5,7 @@ import { NotificationList } from "@/features/notifications/components/notificati
 import { getNotifications } from "@/features/notifications/queries";
 
 export const metadata: Metadata = {
-  title: "Notifications",
+  title: "নোটিফিকেশন",
 };
 
 export default async function NotificationsPage() {
@@ -13,7 +13,7 @@ export default async function NotificationsPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title="Notifications" description="Reminders, deadlines and awards in one place." />
+      <PageHeader title="নোটিফিকেশন 🔔" description="রিমাইন্ডার, ডেডলাইন আর ট্রফির খবর, সব এক জায়গায়।" />
       <NotificationList notifications={notifications} />
     </div>
   );

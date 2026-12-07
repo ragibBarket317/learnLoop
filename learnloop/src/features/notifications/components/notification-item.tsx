@@ -25,7 +25,7 @@ export function NotificationItem({ notification, onOpen }: NotificationItemProps
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-medium">{notification.title}</p>
           {!notification.read && (
-            <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />
+            <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label="এখনো পড়োনি" />
           )}
         </div>
         <p className="text-sm text-muted-foreground">{notification.body}</p>

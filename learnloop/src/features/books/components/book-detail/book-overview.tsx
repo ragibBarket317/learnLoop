@@ -21,10 +21,10 @@ export function BookOverview({ book }: { book: Book }) {
             <h1 className="text-2xl font-bold sm:text-3xl">{book.title}</h1>
             <BookStatusBadge status={book.status} />
           </div>
-          {book.author && <p className="text-muted-foreground">by {book.author}</p>}
+          {book.author && <p className="text-muted-foreground">লেখক: {book.author}</p>}
           <p className="text-sm text-muted-foreground">
-            {progress.pagesRead}/{book.totalPages} pages · {progress.sectionsDone}/{progress.sectionsTotal} sections
-            {book.lastReadAt ? ` · last read ${formatTimeAgo(book.lastReadAt)}` : ""}
+            {progress.pagesRead}/{book.totalPages} পৃষ্ঠা · {progress.sectionsDone}/{progress.sectionsTotal} সেকশন
+            {book.lastReadAt ? ` · শেষ পড়েছ ${formatTimeAgo(book.lastReadAt)}` : ""}
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
@@ -44,7 +44,7 @@ export function BookOverview({ book }: { book: Book }) {
       <div className="flex flex-col gap-2">
         <div className="flex justify-between text-sm">
           <span className="text-muted-foreground">
-            {isFinished ? "Finished" : `In section ${getSectionNumber(book, book.currentPage)}`}
+            {isFinished ? "শেষ! 🎉" : `এখন সেকশন ${getSectionNumber(book, book.currentPage)}-এ`}
           </span>
           <span className="font-medium">{progress.percent}%</span>
         </div>

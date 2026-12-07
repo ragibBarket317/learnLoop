@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+    <html lang="bn" className={GeistSans.variable} suppressHydrationWarning>
       <body className="min-h-dvh">
         <ThemeProvider>
           {children}

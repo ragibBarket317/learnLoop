@@ -29,13 +29,13 @@ export function UpcomingDeadlines({ courses }: UpcomingDeadlinesProps) {
   const items = getDeadlineItems(courses);
 
   return (
-    <section aria-label="Deadlines" className="flex flex-col gap-4 rounded-xl border bg-card p-6">
-      <p className="text-sm font-medium text-muted-foreground">Deadlines</p>
+    <section aria-label="ডেডলাইন" className="flex flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
+      <p className="text-sm font-medium text-muted-foreground">ডেডলাইন ⏳</p>
 
       {items.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           <CalendarCheckIcon className="size-6" />
-          No deadlines this week.
+          এই সপ্তাহে কোনো ডেডলাইন নেই। আরাম! 😌
         </div>
       ) : (
         <ul className="flex flex-col gap-4">
@@ -50,7 +50,7 @@ export function UpcomingDeadlines({ courses }: UpcomingDeadlinesProps) {
                   </span>
                   <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <DeadlineBadge state={state} targetDate={module.targetDate} />
-                    {total - done} lessons left
+                    আর {total - done}টা লেসন বাকি
                   </span>
                 </Link>
               </li>

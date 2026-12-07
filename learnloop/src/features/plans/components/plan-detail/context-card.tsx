@@ -35,7 +35,7 @@ export function ContextCard({ context, onSave }: ContextCardProps) {
     setIsSaving(true);
     try {
       await onSave(draft.trim());
-      toast.success("Context saved");
+      toast.success("প্রেক্ষাপট সেভ হলো 📝");
       setOpen(false);
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -48,8 +48,8 @@ export function ContextCard({ context, onSave }: ContextCardProps) {
     <section className="flex flex-col gap-3 rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="font-semibold">Context</h2>
-          <p className="text-xs text-muted-foreground">Your situation. A new chat reads this first.</p>
+          <h2 className="font-semibold">প্রেক্ষাপট</h2>
+          <p className="text-xs text-muted-foreground">তোমার এখনকার অবস্থা। নতুন চ্যাট আগে এটাই পড়ে।</p>
         </div>
         <Button variant="ghost" size="icon" className="size-8" onClick={() => handleOpenChange(true)} aria-label="Edit context">
           <PencilIcon />
@@ -59,18 +59,18 @@ export function ContextCard({ context, onSave }: ContextCardProps) {
         <p className="max-h-72 overflow-y-auto whitespace-pre-wrap text-sm text-muted-foreground">{context}</p>
       ) : (
         <p className="text-sm text-muted-foreground">
-          No context yet. Add your current job, skills and constraints so Claude doesn&apos;t have to ask
-          again.
+          এখনো কিছু লেখা নেই। তোমার চাকরি, স্কিল আর সীমাবদ্ধতা লিখে রাখো, যাতে Claude-কে বারবার
+          জিজ্ঞেস করতে না হয়।
         </p>
       )}
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Plan context</DialogTitle>
+            <DialogTitle>প্ল্যানের প্রেক্ষাপট</DialogTitle>
             <DialogDescription>
-              Keep this current. When something changes (new job, new constraint), update it here or
-              ask Claude to.
+              এটা আপডেট রাখো। কিছু বদলালে (নতুন চাকরি, নতুন ঝামেলা) এখানে লিখে দাও, অথবা
+              Claude-কে বলো লিখে দিতে।
             </DialogDescription>
           </DialogHeader>
           <Textarea value={draft} onChange={(event) => setDraft(event.target.value)} className="min-h-72" autoFocus />

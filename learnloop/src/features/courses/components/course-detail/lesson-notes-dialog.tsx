@@ -55,13 +55,13 @@ export function LessonNotesDialog({ lessonTitle, notes, onSave }: LessonNotesDia
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Lesson notes</DialogTitle>
+          <DialogTitle>লেসনের নোট ✍️</DialogTitle>
           <DialogDescription>{lessonTitle}</DialogDescription>
         </DialogHeader>
         <Textarea
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="What did you learn? Two or three lines are enough for revision later."
+          placeholder="কী শিখলে? দুই-তিন লাইন লিখে রাখো, পরে রিভিশনে কাজে দেবে।"
           className="min-h-36"
           autoFocus
         />

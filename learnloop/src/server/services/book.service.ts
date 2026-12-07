@@ -25,7 +25,7 @@ export async function getBook(user: UserDocument, bookId: string) {
 
 async function assertNotUsed(user: UserDocument, publicId: string) {
   const used = await Book.exists({ userId: user._id, "files.publicId": publicId });
-  if (used) throw badRequest("This file is already in a book.");
+  if (used) throw badRequest("এই ফাইলটা আগেই একটা বইয়ে আছে।");
 }
 
 /** Creates a book from a PDF the browser already uploaded to Cloudinary. */

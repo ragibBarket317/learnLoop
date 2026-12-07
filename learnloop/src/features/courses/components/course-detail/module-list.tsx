@@ -33,7 +33,7 @@ export function ModuleList({
     <section aria-labelledby="modules-title">
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 id="modules-title" className="text-lg font-semibold">
-          Modules
+          মডিউলগুলো
         </h2>
         <Button
           variant={isEditing ? "default" : "outline"}

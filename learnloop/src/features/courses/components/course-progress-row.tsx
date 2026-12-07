@@ -20,7 +20,7 @@ export function CourseProgressRow({ course }: CourseProgressRowProps) {
       </div>
       <Progress value={progress.percent} />
       <p className="line-clamp-1 text-sm text-muted-foreground">
-        {next ? `Next: ${next.lesson.title}` : "All lessons done"}
+        {next ? `এরপর: ${next.lesson.title}` : "সব লেসন খতম! 🎉"}
       </p>
     </Link>
   );

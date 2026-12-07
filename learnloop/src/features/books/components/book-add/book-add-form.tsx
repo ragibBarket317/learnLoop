@@ -28,11 +28,11 @@ export function BookAddForm({ cloudinaryConnected }: { cloudinaryConnected: bool
     return (
       <EmptyState
         icon={CloudOffIcon}
-        title="Connect Cloudinary first"
-        description="Book PDFs are stored in your own Cloudinary account. Add your cloud name, API key and secret in Settings."
+        title="আগে Cloudinary জুড়ে দাও ☁️"
+        description="বইয়ের PDF তোমার নিজের Cloudinary অ্যাকাউন্টে থাকে। সেটিংসে গিয়ে cloud name, API key আর secret দিয়ে দাও।"
         action={
           <Button asChild>
-            <Link href="/settings">Open Settings</Link>
+            <Link href="/settings">Go to settings</Link>
           </Button>
         }
       />
@@ -41,7 +41,7 @@ export function BookAddForm({ cloudinaryConnected }: { cloudinaryConnected: bool
 
   function handleFile(next: File | null) {
     if (next && !isPdf(next)) {
-      toast.error("Choose a PDF file.");
+      toast.error("PDF ফাইল দাও ভাই, ছবি-গান না 😅");
       return;
     }
     setFile(next);
@@ -63,8 +63,8 @@ export function BookAddForm({ cloudinaryConnected }: { cloudinaryConnected: bool
         ...uploaded,
       });
 
-      toast.success("Book added", {
-        description: `${book.totalPages} pages in ${Math.ceil(book.totalPages / book.pagesPerSection)} sections.`,
+      toast.success("বই যোগ হলো! 📚", {
+        description: `${book.totalPages} পৃষ্ঠা, ${Math.ceil(book.totalPages / book.pagesPerSection)}টা সেকশনে ভাগ করা।`,
       });
       router.push(`/books/${book.id}`);
     } catch (error) {
@@ -90,7 +90,7 @@ export function BookAddForm({ cloudinaryConnected }: { cloudinaryConnected: bool
           <Input id="book-author" value={author} onChange={(event) => setAuthor(event.target.value)} />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="book-section">Pages / section</Label>
+          <Label htmlFor="book-section">Pages per section</Label>
           <Input
             id="book-section"
             type="number"

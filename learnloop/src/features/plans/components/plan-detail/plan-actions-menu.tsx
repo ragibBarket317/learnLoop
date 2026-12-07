@@ -45,30 +45,30 @@ export function PlanActionsMenu({ plan, onChangePlan }: PlanActionsMenuProps) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="Plan actions">
+          <Button variant="outline" size="icon" aria-label="Plan options">
             <EllipsisIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {plan.status === "active" ? (
-            <DropdownMenuItem onSelect={() => changeStatus("paused", "Plan paused")}>
+            <DropdownMenuItem onSelect={() => changeStatus("paused", "প্ল্যান একটু বিশ্রামে 😴")}>
               <PauseIcon />
-              Pause plan
+              Pause
             </DropdownMenuItem>
           ) : (
-            <DropdownMenuItem onSelect={() => changeStatus("active", "Plan is active")}>
+            <DropdownMenuItem onSelect={() => changeStatus("active", "প্ল্যান আবার চালু! 💪")}>
               <PlayIcon />
-              Make active
+              Resume
             </DropdownMenuItem>
           )}
           {plan.status !== "completed" && (
-            <DropdownMenuItem onSelect={() => changeStatus("completed", "Plan completed")}>
+            <DropdownMenuItem onSelect={() => changeStatus("completed", "প্ল্যান শেষ! তুমি তো চ্যাম্পিয়ন 🏆")}>
               <CheckCircle2Icon />
-              Mark as completed
+              Mark as finished
             </DropdownMenuItem>
           )}
           {plan.status !== "archived" && (
-            <DropdownMenuItem onSelect={() => changeStatus("archived", "Plan archived")}>
+            <DropdownMenuItem onSelect={() => changeStatus("archived", "প্ল্যান আলমারিতে তুলে রাখলাম 🗄️")}>
               <ArchiveIcon />
               Archive
             </DropdownMenuItem>

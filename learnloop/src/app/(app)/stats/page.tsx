@@ -10,7 +10,7 @@ import { buildWeeklyTotals } from "@/features/stats/lib/build-weekly-totals";
 import { getCurrentUser } from "@/features/user/queries";
 
 export const metadata: Metadata = {
-  title: "Stats",
+  title: "হিসাব",
 };
 
 const WEEKS_IN_CHART = 8;
@@ -21,7 +21,7 @@ export default async function StatsPage() {
 
   return (
     <>
-      <PageHeader title="Stats" description="How your learning adds up over time." />
+      <PageHeader title="শেখার হিসাব-নিকাশ 📊" description="দিনে দিনে তোমার শেখা কতটা জমল, এক নজরে।" />
       <div className="flex flex-col gap-4">
         <StatsSummary activity={activity} longestStreak={user.streak.longest} xp={user.xp} />
         <ActivityHeatmap activity={activity} />

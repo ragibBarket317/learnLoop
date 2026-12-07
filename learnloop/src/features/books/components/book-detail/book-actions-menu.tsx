@@ -46,7 +46,7 @@ export function BookActionsMenu({ book }: { book: Book }) {
     setDeleteError(null);
     try {
       await deleteBook(book.id, keepFiles);
-      toast.success(keepFiles ? "Book deleted. The PDF stays on Cloudinary." : "Book and PDF deleted");
+      toast.success(keepFiles ? "বই মুছে গেছে। PDF টা Cloudinary-তে রয়ে গেল।" : "বই আর PDF দুটোই মুছে গেছে 🗑️");
       router.push("/books");
       router.refresh();
     } catch (error) {
@@ -65,25 +65,25 @@ export function BookActionsMenu({ book }: { book: Book }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="Book actions">
+          <Button variant="outline" size="icon" aria-label="Book options">
             <EllipsisIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {book.status === "reading" && (
-            <DropdownMenuItem onSelect={() => changeStatus("paused", "Book paused")}>
+            <DropdownMenuItem onSelect={() => changeStatus("paused", "বই একটু বিশ্রামে 😴")}>
               <PauseIcon />
               Pause
             </DropdownMenuItem>
           )}
           {book.status !== "reading" && (
-            <DropdownMenuItem onSelect={() => changeStatus("reading", "Back to reading")}>
+            <DropdownMenuItem onSelect={() => changeStatus("reading", "আবার পড়া শুরু! 📖")}>
               <PlayIcon />
               Mark as reading
             </DropdownMenuItem>
           )}
           {book.status !== "finished" && (
-            <DropdownMenuItem onSelect={() => changeStatus("finished", "Book finished")}>
+            <DropdownMenuItem onSelect={() => changeStatus("finished", "বই শেষ! তুমি তো বইপোকা 🐛")}>
               <CheckCircle2Icon />
               Mark as finished
             </DropdownMenuItem>
@@ -99,15 +99,15 @@ export function BookActionsMenu({ book }: { book: Book }) {
       <Dialog open={confirmDelete} onOpenChange={handleDialogChange}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete {book.title}?</DialogTitle>
+            <DialogTitle>{book.title} মুছে ফেলবে? 😱</DialogTitle>
             <DialogDescription>
-              Your reading progress and the PDFs on your Cloudinary account will be deleted. This can&apos;t be
-              undone.
+              তোমার পড়ার হিসাব আর Cloudinary-র PDF দুটোই মুছে যাবে। একবার মুছলে আর ফেরত
+              আসবে না।
             </DialogDescription>
           </DialogHeader>
           {deleteError && (
             <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              Nothing was deleted. {deleteError}
+              কিছুই মোছা হয়নি। {deleteError}
             </p>
           )}
           <DialogFooter>
@@ -120,7 +120,7 @@ export function BookActionsMenu({ book }: { book: Book }) {
               </Button>
             )}
             <Button variant="destructive" onClick={() => handleDelete(false)} disabled={isDeleting}>
-              {isDeleting ? "Deleting" : deleteError ? "Try again" : "Delete book"}
+              {isDeleting ? "Deleting" : deleteError ? "Try again" : "Yes, delete"}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -8,14 +8,14 @@ function assertValidTimeZone(timeZone: string) {
   try {
     new Intl.DateTimeFormat("en-US", { timeZone });
   } catch {
-    throw badRequest("Pick a valid timezone.");
+    throw badRequest("ঠিকঠাক একটা টাইমজোন বেছে নাও।");
   }
 }
 
 export async function updateProfile(user: UserDocument, input: UpdateProfileInput) {
   if (input.email && input.email !== user.email) {
     const taken = await User.exists({ email: input.email, _id: { $ne: user._id } });
-    if (taken) throw conflict("Another account already uses this email.");
+    if (taken) throw conflict("এই ইমেইল অন্য একটা অ্যাকাউন্টে ব্যবহার হচ্ছে।");
     user.email = input.email;
   }
 
@@ -26,6 +26,8 @@ export async function updateProfile(user: UserDocument, input: UpdateProfileInpu
 
   if (input.name) user.name = input.name;
   if (input.dailyGoal) user.dailyGoal = input.dailyGoal;
+  if (input.motivation !== undefined) user.motivation = input.motivation;
+  if (input.teachingStyle !== undefined) user.teachingStyle = input.teachingStyle;
 
   if (input.notifications) {
     Object.assign(user.notifications, input.notifications);

@@ -17,8 +17,8 @@ export function DraftNotice({ courseId }: DraftNoticeProps) {
       <div className="flex items-start gap-3">
         <FilePenLineIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
         <p className="text-sm text-muted-foreground">
-          This course is a draft. Edit the outline as much as you like. It stays off your dashboard
-          and out of reminders until you start it.
+          এই কোর্সটা এখনো খসড়া। আউটলাইন যত খুশি এডিট করো। শুরু না করা পর্যন্ত এটা ড্যাশবোর্ডেও
+          আসবে না, রিমাইন্ডারও দেবে না।
         </p>
       </div>
       <Button className="shrink-0" disabled={isChanging} onClick={() => changeStatus("active")}>

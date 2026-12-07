@@ -41,7 +41,7 @@ export type CompleteLessonResult = {
   xpEarned: number;
   streak: number;
   dailyGoalReached: boolean;
-  completedModule: { id: string; title: string; lessonsCount: number } | null;
+  completedModule: { id: string; title: string; lessonsCount: number; finishedOnTime: boolean } | null;
   courseCompleted: boolean;
   newBadges: string[];
 };

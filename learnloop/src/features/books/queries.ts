@@ -11,6 +11,12 @@ export async function getBooks() {
   return listBooks(user);
 }
 
+/** Books in progress, the most recently read first. */
+export async function getReadingBooks() {
+  const user = await requireSessionUser();
+  return listBooks(user, "reading");
+}
+
 export async function getBookById(bookId: string) {
   const user = await requireSessionUser();
 

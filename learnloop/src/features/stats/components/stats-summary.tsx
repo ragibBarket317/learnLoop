@@ -16,10 +16,10 @@ export function StatsSummary({ activity, longestStreak, xp }: StatsSummaryProps)
 
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <StatTile icon={BookCheckIcon} label="Lessons done" value={lessons} hint="Last 6 months" />
-      <StatTile icon={CalendarCheckIcon} label="Learning days" value={activeDays} hint="Days with at least one lesson" />
-      <StatTile icon={FlameIcon} label="Longest streak" value={`${longestStreak} days`} />
-      <StatTile icon={StarIcon} label="Level" value={getLevelInfo(xp).level} hint={`${xp} XP`} />
+      <StatTile icon={BookCheckIcon} label="লেসন শেষ" value={lessons} hint="গত ৬ মাসে" />
+      <StatTile icon={CalendarCheckIcon} label="শেখার দিন" value={activeDays} hint="যেদিন অন্তত একটা লেসন হয়েছে" />
+      <StatTile icon={FlameIcon} label="সেরা স্ট্রিক" value={`${longestStreak} দিন 🔥`} />
+      <StatTile icon={StarIcon} label="লেভেল" value={getLevelInfo(xp).level} hint={`${xp} XP`} />
     </div>
   );
 }

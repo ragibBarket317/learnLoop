@@ -12,7 +12,7 @@ type TotalLessonsChartProps = {
 
 export function TotalLessonsChart({ data }: TotalLessonsChartProps) {
   return (
-    <ChartCard title="Lessons finished over time">
+    <ChartCard title="সময়ের সাথে মোট লেসন 📈">
       <ResponsiveContainer width="100%" height={240}>
         <AreaChart data={data} margin={{ left: -24, right: 8 }}>
           <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -22,7 +22,7 @@ export function TotalLessonsChart({ data }: TotalLessonsChartProps) {
           <Area
             type="monotone"
             dataKey="totalLessons"
-            name="Total lessons"
+            name="মোট লেসন"
             stroke="var(--chart-2)"
             strokeWidth={2.5}
             fill="var(--chart-2)"

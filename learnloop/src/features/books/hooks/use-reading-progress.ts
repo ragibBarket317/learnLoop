@@ -25,11 +25,11 @@ export function useReadingProgress(bookId: string, page: number) {
 
         if (result.bookFinished) {
           celebrateMilestone();
-          toast.success("Book finished!", { description: `You read all ${result.book.totalPages} pages.` });
+          toast.success("বই শেষ!! তুমি তো বইপোকা 🐛📚", { description: `পুরো ${result.book.totalPages} পৃষ্ঠা পড়ে ফেলেছ। সাবাশ!` });
         } else if (result.completedSections.length > 0) {
           celebrateLesson();
           const last = result.completedSections[result.completedSections.length - 1];
-          toast.success(`Section ${last} done`, { description: "Keep going, one section at a time." });
+          toast.success(`সেকশন ${last} খতম! ✅`, { description: "চালিয়ে যাও, এক সেকশন করে করে।" });
         }
       } catch {
         // Saving again on the next page turn is enough; no need to interrupt reading.

@@ -54,7 +54,7 @@ export function AwardCard({
 
       <div className="flex flex-col gap-1">
         <p className="text-sm font-medium text-muted-foreground">
-          {isCourse ? "Course completed" : "Module completed"}
+          {isCourse ? "কোর্স সম্পূর্ণ 🎓" : "মডিউল সম্পূর্ণ 🏆"}
         </p>
         <h3 className="text-xl leading-snug font-bold">
           <span className="highlighter">{title}</span>
@@ -64,11 +64,11 @@ export function AwardCard({
 
       <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <span>
-          <strong>{lessonsCount}</strong> lessons
+          <strong>{lessonsCount}</strong>টা লেসন
         </span>
         {daysTaken !== undefined && (
           <span>
-            <strong>{daysTaken}</strong> days
+            <strong>{daysTaken}</strong> দিনে
           </span>
         )}
         <span className="text-muted-foreground">{formatDate(earnedAt)}</span>

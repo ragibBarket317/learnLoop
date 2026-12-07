@@ -40,7 +40,7 @@ export function MilestoneList({ plan, today, actions }: MilestoneListProps) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">Milestones</h2>
+      <h2 className="text-lg font-semibold">মাইলস্টোনগুলো 🚩</h2>
       <ol className="flex flex-col gap-3">
         {plan.milestones.map((milestone, index) => (
           <MilestoneItem
@@ -57,8 +57,8 @@ export function MilestoneList({ plan, today, actions }: MilestoneListProps) {
         <Input
           value={newTitle}
           onChange={(event) => setNewTitle(event.target.value)}
-          placeholder="Add a milestone"
-          aria-label="New milestone"
+          placeholder="একটা মাইলস্টোন যোগ করো"
+          aria-label="নতুন মাইলস্টোন"
         />
         <Button type="submit" variant="outline" disabled={isAdding || !newTitle.trim()}>
           <PlusIcon />

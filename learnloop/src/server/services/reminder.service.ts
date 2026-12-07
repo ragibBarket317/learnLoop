@@ -11,6 +11,7 @@ import { DailyActivity } from "../models/daily-activity.model";
 import { Lesson } from "../models/lesson.model";
 import { Notification, type NotificationDocument } from "../models/notification.model";
 import { User, type UserDocument } from "../models/user.model";
+import { createComebackReminder, sendComebackEmail } from "./comeback.service";
 import { createNotification } from "./notification.service";
 
 const DUE_SOON_DAYS = 2;
@@ -26,12 +27,12 @@ async function createDailyReminder(user: UserDocument, today: string) {
   const streak = getVisibleStreak(user.streak, today);
   const body =
     streak > 0
-      ? `Finish today's lesson to keep your ${streak}-day streak.`
-      : "One lesson today starts a new streak.";
+      ? `আজকের লেসনটা করে ফেলো, নইলে ${streak} দিনের স্ট্রিক ফুস! 🔥`
+      : "আজ একটা লেসন করলেই নতুন স্ট্রিক শুরু।";
 
   return createNotification(user, {
     type: "reminder",
-    title: "Today's lesson is waiting",
+    title: "আজকের লেসন তোমার অপেক্ষায় ⏰",
     body,
     href: "/dashboard",
     dedupeKey: `daily:${today}`,
@@ -63,15 +64,15 @@ async function createDeadlineReminders(user: UserDocument, today: string) {
     const notification = isDueSoon
       ? await createNotification(user, {
           type: "deadline",
-          title: "Module deadline is close",
-          body: `${lessonsLeft} lessons left in "${courseModule.title}". Due ${daysLeft === 0 ? "today" : `in ${daysLeft} days`}.`,
+          title: "মডিউলের ডেডলাইন ঘাড়ের উপর! 😰",
+          body: `"${courseModule.title}"-এ আর ${lessonsLeft}টা লেসন বাকি। ডেডলাইন ${daysLeft === 0 ? "আজই" : `${daysLeft} দিন পর`}।`,
           href,
           dedupeKey: `deadline-soon:${courseModule.id}:${today}`,
         })
       : await createNotification(user, {
           type: "deadline",
-          title: "Deadline passed",
-          body: `"${courseModule.title}" was due ${-daysLeft} days ago. ${lessonsLeft} lessons left.`,
+          title: "ডেডলাইন পার হয়ে গেছে 😬",
+          body: `"${courseModule.title}"-এর ডেডলাইন ${-daysLeft} দিন আগে ছিল। আর ${lessonsLeft}টা লেসন বাকি, শেষ করে ফেলো।`,
           href,
           dedupeKey: `deadline-overdue:${courseModule.id}:${-daysLeft}`,
         });
@@ -85,8 +86,8 @@ async function createDeadlineReminders(user: UserDocument, today: string) {
 async function emailNotifications(user: UserDocument, notifications: NotificationDocument[]) {
   if (!user.notifications.emailEnabled || notifications.length === 0) return;
 
-  const sent = await sendEmail({ to: user.email, ...reminderDigestEmail(user.name, notifications) });
-  if (!sent) return;
+  const result = await sendEmail(user, reminderDigestEmail(user.name, notifications));
+  if (!result.ok) return;
 
   await Notification.updateMany(
     { _id: { $in: notifications.map((item) => item._id) } },
@@ -102,7 +103,12 @@ export async function runDailyReminders() {
     const today = getUserToday(user);
     const created: NotificationDocument[] = [];
 
-    if (user.notifications.dailyReminder) {
+    // After missed days the plain daily reminder is replaced by a Bangla come-back message.
+    const comeback = user.notifications.dailyReminder ? await createComebackReminder(user, today) : null;
+
+    if (comeback) {
+      created.push(comeback.notification);
+    } else if (user.notifications.dailyReminder) {
       const reminder = await createDailyReminder(user, today);
       if (reminder) created.push(reminder);
     }
@@ -111,7 +117,11 @@ export async function runDailyReminders() {
       created.push(...(await createDeadlineReminders(user, today)));
     }
 
-    await emailNotifications(user, created);
+    if (comeback) {
+      await sendComebackEmail(user, comeback, created);
+    } else {
+      await emailNotifications(user, created);
+    }
     if (created.length > 0) usersReminded += 1;
   }
 
@@ -143,14 +153,14 @@ export async function runWeeklyReports() {
 
     const notification = await createNotification(user, {
       type: "report",
-      title: "Your week in review",
-      body: `${report.lessons} lessons on ${report.activeDays} days. Streak: ${report.streak} days.`,
+      title: "তোমার সপ্তাহের হিসাব 📊",
+      body: `${report.activeDays} দিনে ${report.lessons}টা লেসন। স্ট্রিক: ${report.streak} দিন।`,
       href: "/stats",
       dedupeKey: `weekly:${today}`,
     });
 
     if (notification && user.notifications.emailEnabled) {
-      await sendEmail({ to: user.email, ...weeklyReportEmail(user.name, report) });
+      await sendEmail(user, weeklyReportEmail(user.name, report));
       reportsSent += 1;
     }
   }
