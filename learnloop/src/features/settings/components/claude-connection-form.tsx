@@ -19,11 +19,16 @@ export function ClaudeConnectionForm({ connectorUrl, isConnected }: ClaudeConnec
   const [newToken, setNewToken] = useState<string | null>(null);
   const { save, isSaving } = useSave();
 
+  // No refresh here: it would reset this form and hide the token before it is copied.
   async function handleCreateToken() {
-    await save(async () => {
-      const { token } = await createClaudeToken();
-      setNewToken(token);
-    }, "টোকেন তৈরি! এখনই কপি করে নাও, আর কিন্তু দেখাবে না 🙈");
+    await save(
+      async () => {
+        const { token } = await createClaudeToken();
+        setNewToken(token);
+      },
+      "টোকেন তৈরি! এখনই কপি করে নাও, আর কিন্তু দেখাবে না 🙈",
+      { refresh: false },
+    );
   }
 
   async function handleDisconnect() {
@@ -31,14 +36,16 @@ export function ClaudeConnectionForm({ connectorUrl, isConnected }: ClaudeConnec
     if (done) setNewToken(null);
   }
 
+  const showAsConnected = isConnected || newToken !== null;
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
           Claude তোমার পরের লেসন খুলবে, পড়াবে, আর শেষ হলে টিকও দিয়ে দেবে।
         </p>
-        <Badge variant={isConnected ? "success" : "secondary"}>
-          {isConnected ? "Connected" : "Not connected"}
+        <Badge variant={showAsConnected ? "success" : "secondary"}>
+          {showAsConnected ? "Connected" : "Not connected"}
         </Badge>
       </div>
 
@@ -51,18 +58,22 @@ export function ClaudeConnectionForm({ connectorUrl, isConnected }: ClaudeConnec
         <div className="flex flex-col gap-2">
           <Label htmlFor="connector-token">Your token (shown only once)</Label>
           <CopyField id="connector-token" value={newToken} />
-          <ClaudeSetupSteps />
         </div>
       )}
 
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium">How to connect</p>
+        <ClaudeSetupSteps />
+      </div>
+
       <div className="flex flex-wrap justify-end gap-2">
-        {isConnected && (
+        {showAsConnected && (
           <Button variant="outline" onClick={handleDisconnect} disabled={isSaving}>
             Disconnect
           </Button>
         )}
         <Button onClick={handleCreateToken} disabled={isSaving}>
-          {isConnected ? "Create a new token" : "Create token"}
+          {showAsConnected ? "Create a new token" : "Create token"}
         </Button>
       </div>
     </div>
