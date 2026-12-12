@@ -3,12 +3,27 @@ export type LessonStatus = "not_started" | "in_progress" | "done";
 /** A "draft" course is saved but not started: it stays off the dashboard and out of reminders. */
 export type CourseStatus = "draft" | "active" | "paused" | "completed";
 
+/** A PDF or image kept with a lesson for revision. It lives on the user's own Cloudinary account. */
+export type LessonFile = {
+  id: string;
+  publicId: string;
+  version: number;
+  cloudName: string;
+  /** Cloudinary's format: "pdf", "jpg", "png", "webp" or "gif". */
+  format: string;
+  pages: number;
+  bytes: number;
+  originalName: string;
+  uploadedAt: string;
+};
+
 export type Lesson = {
   id: string;
   title: string;
   status: LessonStatus;
   completedAt?: string;
   notes?: string;
+  files: LessonFile[];
 };
 
 export type Module = {

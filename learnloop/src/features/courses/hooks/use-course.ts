@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { completeLesson, saveLessonNotes, uncompleteLesson } from "../api";
 import { findLesson, getToggledLessonChanges, updateLesson } from "../lib/update-lesson";
-import type { CompleteLessonResult, Course } from "../types";
+import type { CompleteLessonResult, Course, LessonFile } from "../types";
 
 /**
  * Keeps the course on screen in sync with the server.
@@ -49,5 +49,10 @@ export function useCourse(initialCourse: Course) {
     setCourse((current) => updateLesson(current, lessonId, { notes }));
   }
 
-  return { course, toggleLesson, saveNotes };
+  /** Shows the files the server now has for a lesson, after an upload or delete. */
+  function setLessonFiles(lessonId: string, files: LessonFile[]) {
+    setCourse((current) => updateLesson(current, lessonId, { files }));
+  }
+
+  return { course, toggleLesson, saveNotes, setLessonFiles };
 }

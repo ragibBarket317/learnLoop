@@ -15,8 +15,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getErrorMessage } from "@/lib/api-client";
+import { formatBytes } from "@/lib/cloudinary-upload";
 import { addBookFile } from "../../api";
-import { formatBytes, isPdf, usePdfUpload } from "../../hooks/use-pdf-upload";
+import { isPdf, usePdfUpload } from "../../hooks/use-pdf-upload";
 import { getOriginalPdfUrl } from "../../lib/book-pages";
 import type { Book } from "../../types";
 import { PdfFileInput } from "../pdf-file-input";

@@ -6,7 +6,7 @@ import { CheckIcon, PencilIcon } from "lucide-react";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { isModuleComplete } from "../../lib/progress";
-import type { Module } from "../../types";
+import type { LessonFile, Module } from "../../types";
 import { ModuleItem } from "./module-item";
 import { OutlineEditor } from "./outline-editor";
 
@@ -16,6 +16,7 @@ type ModuleListProps = {
   predictedDates: Record<string, string>;
   onToggleLesson: (lessonId: string) => void;
   onSaveNotes: (lessonId: string, notes: string) => Promise<void>;
+  onFilesChange: (lessonId: string, files: LessonFile[]) => void;
 };
 
 export function ModuleList({
@@ -24,6 +25,7 @@ export function ModuleList({
   predictedDates,
   onToggleLesson,
   onSaveNotes,
+  onFilesChange,
 }: ModuleListProps) {
   const [isEditing, setIsEditing] = useState(false);
   const firstOpenModule = modules.find((module) => !isModuleComplete(module));
@@ -57,6 +59,7 @@ export function ModuleList({
               predictedDate={predictedDates[module.id]}
               onToggleLesson={onToggleLesson}
               onSaveNotes={onSaveNotes}
+              onFilesChange={onFilesChange}
             />
           ))}
         </Accordion>

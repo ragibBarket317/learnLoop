@@ -2,7 +2,8 @@ import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import type { Lesson } from "../../types";
+import type { Lesson, LessonFile } from "../../types";
+import { LessonFilesDialog } from "./lesson-files-dialog";
 import { LessonNotesDialog } from "./lesson-notes-dialog";
 
 type LessonRowProps = {
@@ -10,9 +11,10 @@ type LessonRowProps = {
   lessonNumber: number;
   onToggle: (lessonId: string) => void;
   onSaveNotes: (lessonId: string, notes: string) => Promise<void>;
+  onFilesChange: (lessonId: string, files: LessonFile[]) => void;
 };
 
-export function LessonRow({ lesson, lessonNumber, onToggle, onSaveNotes }: LessonRowProps) {
+export function LessonRow({ lesson, lessonNumber, onToggle, onSaveNotes, onFilesChange }: LessonRowProps) {
   const checkboxId = `lesson-${lesson.id}`;
   const isDone = lesson.status === "done";
 
@@ -43,6 +45,7 @@ export function LessonRow({ lesson, lessonNumber, onToggle, onSaveNotes }: Lesso
           {formatDate(lesson.completedAt)}
         </span>
       )}
+      <LessonFilesDialog lesson={lesson} onFilesChange={onFilesChange} />
       <LessonNotesDialog
         lessonTitle={lesson.title}
         notes={lesson.notes ?? ""}

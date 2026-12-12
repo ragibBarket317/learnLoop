@@ -24,7 +24,7 @@ type CourseWorkspaceProps = {
 
 export function CourseWorkspace({ initialCourse, dailyGoal }: CourseWorkspaceProps) {
   const router = useRouter();
-  const { course, toggleLesson, saveNotes } = useCourse(initialCourse);
+  const { course, toggleLesson, saveNotes, setLessonFiles } = useCourse(initialCourse);
   const [completedModule, setCompletedModule] = useState<CompletedModule | null>(null);
 
   const today = toDateKey(startOfToday());
@@ -67,6 +67,7 @@ export function CourseWorkspace({ initialCourse, dailyGoal }: CourseWorkspacePro
         predictedDates={prediction.moduleDates}
         onToggleLesson={handleToggleLesson}
         onSaveNotes={handleSaveNotes}
+        onFilesChange={setLessonFiles}
       />
       <ModuleCompleteDialog
         completedModule={completedModule}

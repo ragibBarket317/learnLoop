@@ -3,7 +3,7 @@
 import { FileTextIcon } from "lucide-react";
 
 import { Progress } from "@/components/ui/progress";
-import { FREE_PLAN_LIMIT_BYTES, formatBytes } from "../hooks/use-pdf-upload";
+import { FREE_PLAN_LIMIT_BYTES, formatBytes } from "@/lib/cloudinary-upload";
 
 type PdfFileInputProps = {
   id: string;

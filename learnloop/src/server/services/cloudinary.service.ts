@@ -102,7 +102,7 @@ export function createUploadSignature(user: UserDocument) {
   };
 }
 
-export type UploadedPdf = {
+export type UploadedFile = {
   publicId: string;
   version: number;
   pages: number;
@@ -111,8 +111,15 @@ export type UploadedPdf = {
   cloudName: string;
 };
 
-/** Reads the uploaded file back from Cloudinary, so page counts can't be faked by the browser. */
-export async function getUploadedPdf(user: UserDocument, publicId: string): Promise<UploadedPdf> {
+/** Reads an uploaded PDF back from Cloudinary, so page counts can't be faked by the browser. */
+export async function getUploadedPdf(user: UserDocument, publicId: string): Promise<UploadedFile> {
+  const file = await getUploadedFile(user, publicId);
+  if (file.format !== "pdf") throw badRequest("বই হিসেবে শুধু PDF দেওয়া যাবে।");
+  return file;
+}
+
+/** Reads any uploaded file back from Cloudinary: its real format, size and page count. */
+export async function getUploadedFile(user: UserDocument, publicId: string): Promise<UploadedFile> {
   if (!publicId.startsWith(`${getUserFolder(user)}/`)) throw badRequest("এই ফাইলটা তোমার না 🤨");
 
   const credentials = getCredentials(user);
@@ -133,8 +140,6 @@ export async function getUploadedPdf(user: UserDocument, publicId: string): Prom
     format: string;
   };
 
-  if (data.format !== "pdf") throw badRequest("বই হিসেবে শুধু PDF দেওয়া যাবে।");
-
   return {
     publicId: data.public_id,
     version: data.version,
@@ -149,11 +154,11 @@ export async function getUploadedPdf(user: UserDocument, publicId: string): Prom
 const DELETE_BATCH_SIZE = 100;
 
 /**
- * Deletes PDFs from Cloudinary, with the page images made from them, and clears them from
- * Cloudinary's CDN cache. Throws when Cloudinary refuses, so a book is never deleted here while
+ * Deletes uploaded files (PDFs and images) from Cloudinary, with the images made from them, and clears them from
+ * Cloudinary's CDN cache. Throws when Cloudinary refuses, so a book or lesson is never deleted here while
  * its files stay behind there. Files that are already gone count as deleted.
  */
-export async function deleteUploadedPdfs(user: UserDocument, publicIds: string[]) {
+export async function deleteUploadedFiles(user: UserDocument, publicIds: string[]) {
   if (publicIds.length === 0) return;
 
   const credentials = getCredentials(user);
@@ -170,17 +175,17 @@ export async function deleteUploadedPdfs(user: UserDocument, publicIds: string[]
         cache: "no-store",
       });
     } catch {
-      throw badRequest("PDF মুছতে Cloudinary পর্যন্ত পৌঁছানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করো।");
+      throw badRequest("ফাইল মুছতে Cloudinary পর্যন্ত পৌঁছানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করো।");
     }
 
     if (!response.ok) {
-      throw badRequest(`Cloudinary PDF টা মুছল না। ${await readCloudinaryError(response)}`);
+      throw badRequest(`Cloudinary ফাইলটা মুছল না। ${await readCloudinaryError(response)}`);
     }
 
     const data = (await response.json().catch(() => ({}))) as { deleted?: Record<string, string> };
     const notDeleted = batch.filter((id) => !["deleted", "not_found"].includes(data.deleted?.[id] ?? ""));
     if (notDeleted.length > 0) {
-      throw badRequest(`Cloudinary ${notDeleted.length}টা PDF মুছতে পারেনি। আবার চেষ্টা করো।`);
+      throw badRequest(`Cloudinary ${notDeleted.length}টা ফাইল মুছতে পারেনি। আবার চেষ্টা করো।`);
     }
   }
 }

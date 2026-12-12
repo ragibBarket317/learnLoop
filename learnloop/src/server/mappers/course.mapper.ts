@@ -1,9 +1,9 @@
 import "server-only";
 
-import type { Course, Lesson, Module } from "@/features/courses/types";
+import type { Course, Lesson, LessonFile, Module } from "@/features/courses/types";
 import type { CourseDocument } from "../models/course.model";
 import type { CourseModuleDocument } from "../models/course-module.model";
-import type { LessonDocument } from "../models/lesson.model";
+import type { LessonDocument, LessonFileFields } from "../models/lesson.model";
 
 export function toLessonDto(lesson: LessonDocument): Lesson {
   return {
@@ -12,6 +12,21 @@ export function toLessonDto(lesson: LessonDocument): Lesson {
     status: lesson.status,
     completedAt: lesson.completedOn ?? undefined,
     notes: lesson.notes || undefined,
+    files: (lesson.files ?? []).map(toLessonFileDto),
+  };
+}
+
+function toLessonFileDto(file: LessonFileFields): LessonFile {
+  return {
+    id: file._id.toString(),
+    publicId: file.publicId,
+    version: file.version,
+    cloudName: file.cloudName,
+    format: file.format,
+    pages: file.pages,
+    bytes: file.bytes,
+    originalName: file.originalName,
+    uploadedAt: file.uploadedAt.toISOString(),
   };
 }
 

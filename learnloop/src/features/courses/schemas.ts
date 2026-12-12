@@ -81,8 +81,14 @@ export const updateLessonSchema = z.object({
   notes: z.string().max(5000).optional(),
 });
 
+export const addLessonFileSchema = z.object({
+  publicId: z.string().trim().min(1).max(300),
+  originalName: z.string().trim().max(300).default(""),
+});
+
 export type ImportCourseInput = z.infer<typeof importCourseSchema>;
 export type UpdateCourseInput = z.infer<typeof updateCourseSchema>;
 export type CreateModuleInput = z.infer<typeof createModuleSchema>;
 export type UpdateModuleInput = z.infer<typeof updateModuleSchema>;
 export type UpdateLessonInput = z.infer<typeof updateLessonSchema>;
+export type AddLessonFileInput = z.infer<typeof addLessonFileSchema>;

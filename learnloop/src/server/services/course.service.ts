@@ -9,6 +9,7 @@ import { Course, type CourseDocument } from "../models/course.model";
 import { CourseModule } from "../models/course-module.model";
 import { Lesson } from "../models/lesson.model";
 import type { UserDocument } from "../models/user.model";
+import { deleteFilesOfLessons } from "./lesson-file.service";
 import { findOwned } from "./ownership";
 
 export async function listCourses(user: UserDocument, status?: CourseDocument["status"]) {
@@ -94,6 +95,7 @@ export async function updateCourse(user: UserDocument, courseId: string, input: 
 export async function deleteCourse(user: UserDocument, courseId: string) {
   const course = await findOwned(Course, courseId, user._id, "Course");
 
+  await deleteFilesOfLessons(user, { courseId: course._id });
   await Promise.all([
     Lesson.deleteMany({ courseId: course._id }),
     CourseModule.deleteMany({ courseId: course._id }),

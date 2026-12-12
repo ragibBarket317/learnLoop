@@ -9,7 +9,7 @@ import { getUserToday } from "../mappers/user.mapper";
 import { Book } from "../models/book.model";
 import { DailyActivity } from "../models/daily-activity.model";
 import type { UserDocument } from "../models/user.model";
-import { deleteUploadedPdfs, getUploadedPdf } from "./cloudinary.service";
+import { deleteUploadedFiles, getUploadedPdf } from "./cloudinary.service";
 import { findOwned } from "./ownership";
 
 export async function listBooks(user: UserDocument, status?: BookStatus) {
@@ -85,7 +85,7 @@ export async function deleteBook(user: UserDocument, bookId: string, options: { 
   const book = await findOwned(Book, bookId, user._id, "Book");
 
   if (!options.keepFiles) {
-    await deleteUploadedPdfs(
+    await deleteUploadedFiles(
       user,
       book.files.map((file) => file.publicId),
     );

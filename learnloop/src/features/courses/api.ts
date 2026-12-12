@@ -1,6 +1,6 @@
 import { api } from "@/lib/api-client";
-import type { CreateModuleInput, ImportCourseInput, UpdateCourseInput } from "./schemas";
-import type { CompleteLessonResult, Course } from "./types";
+import type { AddLessonFileInput, CreateModuleInput, ImportCourseInput, UpdateCourseInput } from "./schemas";
+import type { CompleteLessonResult, Course, Lesson } from "./types";
 
 export function importCourse(input: ImportCourseInput) {
   return api<{ course: Course }>("/courses", { method: "POST", body: input });
@@ -52,4 +52,12 @@ export function deleteLesson(lessonId: string) {
 
 export function saveLessonNotes(lessonId: string, notes: string) {
   return api(`/lessons/${lessonId}`, { method: "PATCH", body: { notes } });
+}
+
+export function addLessonFile(lessonId: string, input: AddLessonFileInput) {
+  return api<{ lesson: Lesson }>(`/lessons/${lessonId}/files`, { method: "POST", body: input });
+}
+
+export function deleteLessonFile(lessonId: string, fileId: string) {
+  return api<{ lesson: Lesson }>(`/lessons/${lessonId}/files/${fileId}`, { method: "DELETE" });
 }

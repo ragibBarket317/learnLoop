@@ -5,6 +5,7 @@ import { Course } from "../models/course.model";
 import { CourseModule } from "../models/course-module.model";
 import { Lesson } from "../models/lesson.model";
 import type { UserDocument } from "../models/user.model";
+import { deleteFilesOfLessons } from "./lesson-file.service";
 import { findOwned } from "./ownership";
 
 export async function addModule(user: UserDocument, courseId: string, input: CreateModuleInput) {
@@ -47,6 +48,7 @@ export async function updateModule(user: UserDocument, moduleId: string, input: 
 export async function deleteModule(user: UserDocument, moduleId: string) {
   const courseModule = await findOwned(CourseModule, moduleId, user._id, "Module");
 
+  await deleteFilesOfLessons(user, { moduleId: courseModule._id });
   await Lesson.deleteMany({ moduleId: courseModule._id });
   await courseModule.deleteOne();
 }

@@ -1,5 +1,5 @@
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import type { Module } from "../../types";
+import type { LessonFile, Module } from "../../types";
 import { LessonRow } from "./lesson-row";
 import { ModuleSummary } from "./module-summary";
 
@@ -9,6 +9,7 @@ type ModuleItemProps = {
   predictedDate?: string;
   onToggleLesson: (lessonId: string) => void;
   onSaveNotes: (lessonId: string, notes: string) => Promise<void>;
+  onFilesChange: (lessonId: string, files: LessonFile[]) => void;
 };
 
 export function ModuleItem({
@@ -17,6 +18,7 @@ export function ModuleItem({
   predictedDate,
   onToggleLesson,
   onSaveNotes,
+  onFilesChange,
 }: ModuleItemProps) {
   return (
     <AccordionItem value={module.id} className="rounded-xl border bg-card">
@@ -32,6 +34,7 @@ export function ModuleItem({
               lessonNumber={index + 1}
               onToggle={onToggleLesson}
               onSaveNotes={onSaveNotes}
+              onFilesChange={onFilesChange}
             />
           ))}
         </ul>
